@@ -1,336 +1,336 @@
-{% extends 'base.html' %}
-{% load static %}
+{% extends 'base.html' %} <!-- Extends the base template to inherit common layout and structure -->
+{% load static %} <!-- Loads Django static files template tag library for static file references -->
 
-{% block meta %}
-<title>Chelsea Football Shop</title>
-{% endblock meta %}
+{% block meta %} <!-- Starts the meta block for page metadata -->
+<title>Chelsea Football Shop</title> <!-- Sets the page title shown in browser tab -->
+{% endblock meta %} <!-- Ends the meta block -->
 
-{% block content %}
-{% include 'navbar.html' %}
-<div class="bg-gray-50 w-full pt-16 min-h-screen">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+{% block content %} <!-- Starts the content block for main page content -->
+{% include 'navbar.html' %} <!-- Includes the navbar template for navigation bar -->
+<div class="bg-gray-50 w-full pt-16 min-h-screen"> <!-- Full-width container with gray background, top padding for fixed navbar, minimum full screen height -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8"> <!-- Container with max width, centered, responsive horizontal padding, vertical padding -->
 
-    <!-- Header -->
-    <div class="mb-8">
-      <h1 class="text-3xl font-bold text-gray-900 mb-2">Latest Chelsea Football Shop</h1>
-      <p class="text-gray-600">Manage and explore your Chelsea football products</p>
-    </div>
+    <!-- Header --> <!-- HTML comment indicating page header section -->
+    <div class="mb-8"> <!-- Container with bottom margin -->
+      <h1 class="text-3xl font-bold text-gray-900 mb-2">Latest Chelsea Football Shop</h1> <!-- Main heading with extra extra large text, bold weight, dark gray color, bottom margin -->
+      <p class="text-gray-600">Manage and explore your Chelsea football products</p> <!-- Subtitle text in gray color -->
+    </div> <!-- Ends header container -->
 
-    <!-- Filter Section -->
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-8 bg-white rounded-lg border border-gray-200 p-4">
-      <div class="flex space-x-3 mb-4 sm:mb-0">
-        <a id="filter-all" class="bg-green-600 text-white px-4 py-2 rounded-md font-medium transition-colors hover:bg-green-700 cursor-pointer">
-          All Product
-        </a>
-        <a id="filter-my" class="bg-white text-gray-700 border border-gray-300 px-4 py-2 rounded-md font-medium transition-colors hover:bg-green-600 hover:text-white cursor-pointer">
-          My Product
-        </a>
-      </div>
-      {% if user.is_authenticated %}
-        <div class="text-sm text-gray-500">Last login: {{ last_login }}</div>
-      {% endif %}
-    </div>
+    <!-- Filter Section --> <!-- HTML comment indicating filter section -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-8 bg-white rounded-lg border border-gray-200 p-4"> <!-- Flex container, column on mobile and row on larger screens, centered items, space between, bottom margin, white background, rounded corners, border, padding -->
+      <div class="flex space-x-3 mb-4 sm:mb-0"> <!-- Container for filter buttons, flex layout with horizontal spacing, bottom margin on mobile -->
+        <a id="filter-all" class="bg-green-600 text-white px-4 py-2 rounded-md font-medium transition-colors hover:bg-green-700 cursor-pointer"> <!-- Link for "All Product" filter with ID, green background, white text, padding, rounded corners, medium weight, hover effect, pointer cursor -->
+          All Product <!-- Link text label -->
+        </a> <!-- Ends "All Product" filter link -->
+        <a id="filter-my" class="bg-white text-gray-700 border border-gray-300 px-4 py-2 rounded-md font-medium transition-colors hover:bg-green-600 hover:text-white cursor-pointer"> <!-- Link for "My Product" filter with ID, white background, gray text, border, padding, rounded corners, medium weight, hover effect, pointer cursor -->
+          My Product <!-- Link text label -->
+        </a> <!-- Ends "My Product" filter link -->
+      </div> <!-- Ends filter buttons container -->
+      {% if user.is_authenticated %} <!-- Django template conditional check if user is logged in -->
+        <div class="text-sm text-gray-500">Last login: {{ last_login }}</div> <!-- Displays last login time, small text, gray color -->
+      {% endif %} <!-- Ends Django if block -->
+    </div> <!-- Ends filter section container -->
 
-    <!-- Action Buttons -->
-    <div class="flex flex-wrap gap-3 mb-6">
-      <button onclick="showModal()" 
-              class="inline-flex items-center px-4 py-2 bg-white text-green-600 font-semibold outline outline-2 outline-green-600 rounded-md hover:bg-green-600 hover:text-white transition-colors">
-        + Create Product (AJAX)
-      </button>
+    <!-- Action Buttons --> <!-- HTML comment indicating action buttons section -->
+    <div class="flex flex-wrap gap-3 mb-6"> <!-- Flex container with wrapping, gap between items, bottom margin -->
+      <button onclick="showModal()"  <!-- Button with onclick handler to show modal -->
+              class="inline-flex items-center px-4 py-2 bg-white text-green-600 font-semibold outline outline-2 outline-green-600 rounded-md hover:bg-green-600 hover:text-white transition-colors"> <!-- Inline-flex layout, centered items, padding, white background, green text, semibold weight, outline, rounded corners, hover effect, color transition -->
+        + Create Product (AJAX) <!-- Button text label -->
+      </button> <!-- Ends create product button -->
 
-      <button id="btn-refresh"
-              class="inline-flex items-center px-4 py-2 bg-white text-green-600 font-semibold outline outline-2 outline-green-600 rounded-md hover:bg-green-600 hover:text-white transition-colors">
-        Refresh Products
-      </button>
-    </div>
+      <button id="btn-refresh" <!-- Refresh button with ID for JavaScript targeting -->
+              class="inline-flex items-center px-4 py-2 bg-white text-green-600 font-semibold outline outline-2 outline-green-600 rounded-md hover:bg-green-600 hover:text-white transition-colors"> <!-- Inline-flex layout, centered items, padding, white background, green text, semibold weight, outline, rounded corners, hover effect, color transition -->
+        Refresh Products <!-- Button text label -->
+      </button> <!-- Ends refresh button -->
+    </div> <!-- Ends action buttons container -->
 
-    <!-- Loading State -->
-    <div id="loading" class="bg-white rounded-lg border border-gray-200 p-12 text-center hidden">
-      <svg class="animate-spin h-8 w-8 text-green-600 inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
-      </svg>
-      <p class="text-gray-600 mt-3">Loading products...</p>
-    </div>
+    <!-- Loading State --> <!-- HTML comment indicating loading state section -->
+    <div id="loading" class="bg-white rounded-lg border border-gray-200 p-12 text-center hidden"> <!-- Loading container with ID, white background, rounded corners, border, large padding, centered text, hidden by default -->
+      <svg class="animate-spin h-8 w-8 text-green-600 inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"> <!-- Spinning loader SVG icon, green color, medium size, inline-block display -->
+        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle> <!-- Outer circle of spinner with low opacity -->
+        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path> <!-- Inner arc of spinner with higher opacity -->
+      </svg> <!-- Ends SVG spinner -->
+      <p class="text-gray-600 mt-3">Loading products...</p> <!-- Loading text message, gray color, top margin -->
+    </div> <!-- Ends loading state container -->
 
-    <!-- Error -->
-    <div id="error" class="hidden text-center text-red-600 mt-8"></div>
+    <!-- Error --> <!-- HTML comment indicating error message section -->
+    <div id="error" class="hidden text-center text-red-600 mt-8"></div> <!-- Error message container with ID, hidden by default, centered text, red color, top margin -->
 
-    <!-- Product Grid (2 columns) -->
-    <div id="grid" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+    <!-- Product Grid (2 columns) --> <!-- HTML comment indicating product grid section -->
+    <div id="grid" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6"></div> <!-- Product grid container with ID, hidden by default, grid layout, single column on mobile, two columns on large screens, gap between items -->
 
-    <!-- Empty -->
-    <div id="empty" class="bg-white rounded-lg border border-gray-200 p-12 text-center hidden">
-      <div class="w-32 h-32 mx-auto mb-4">
-        <img src="{% static 'image/no-product.png' %}" alt="No products" class="w-full h-full object-contain">
-      </div>
-      <h3 class="text-lg font-medium text-gray-900 mb-2">No products found</h3>
-      <p class="text-gray-500 mb-6">Be the first to add a Chelsea football product.</p>
-      <button onclick="showModal()" class="inline-flex items-center px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition-colors">
-        Create Product
-      </button>
-    </div>
+    <!-- Empty --> <!-- HTML comment indicating empty state section -->
+    <div id="empty" class="bg-white rounded-lg border border-gray-200 p-12 text-center hidden"> <!-- Empty state container with ID, white background, rounded corners, border, large padding, centered text, hidden by default -->
+      <div class="w-32 h-32 mx-auto mb-4"> <!-- Container for empty state image, fixed dimensions, centered, bottom margin -->
+        <img src="{% static 'image/no-product.png' %}" alt="No products" class="w-full h-full object-contain"> <!-- Empty state image using Django static file, full width and height, object-contain to maintain aspect ratio -->
+      </div> <!-- Ends image container -->
+      <h3 class="text-lg font-medium text-gray-900 mb-2">No products found</h3> <!-- Empty state heading, large text, medium weight, dark gray color, bottom margin -->
+      <p class="text-gray-500 mb-6">Be the first to add a Chelsea football product.</p> <!-- Empty state message, gray color, bottom margin -->
+      <button onclick="showModal()" class="inline-flex items-center px-4 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition-colors"> <!-- Button to create product, inline-flex layout, centered items, padding, green background, white text, rounded corners, hover effect, color transition -->
+        Create Product <!-- Button text label -->
+      </button> <!-- Ends create product button -->
+    </div> <!-- Ends empty state container -->
 
-  </div>
-</div>
+  </div> <!-- Ends max-width container -->
+</div> <!-- Ends full-width container -->
 
-<script>
-// Configuration
-const PRODUCTS_API_ENDPOINT = "{% url 'main:get_products_ajax' %}";
-const CURRENT_USER_ID = "{{ user.id|default_if_none:'' }}";
+<script> <!-- Starts JavaScript code block -->
+// Configuration <!-- JavaScript comment indicating configuration section -->
+const PRODUCTS_API_ENDPOINT = "{% url 'main:get_products_ajax' %}"; // Stores the API endpoint URL for fetching products using Django URL template tag
+const CURRENT_USER_ID = "{{ user.id|default_if_none:'' }}"; // Stores current user ID from Django template, defaults to empty string if no user
 
-// DOM Elements
-const loadingSpinner = document.getElementById('loading');
-const errorMessage = document.getElementById('error');
-const emptyStateDisplay = document.getElementById('empty');
-const productGridContainer = document.getElementById('grid');
-const showAllProductsButton = document.getElementById('filter-all');
-const showMyProductsButton = document.getElementById('filter-my');
-const refreshButton = document.getElementById('btn-refresh');
+// DOM Elements <!-- JavaScript comment indicating DOM elements section -->
+const loadingSpinner = document.getElementById('loading'); // Gets reference to loading spinner element
+const errorMessage = document.getElementById('error'); // Gets reference to error message element
+const emptyStateDisplay = document.getElementById('empty'); // Gets reference to empty state display element
+const productGridContainer = document.getElementById('grid'); // Gets reference to product grid container element
+const showAllProductsButton = document.getElementById('filter-all'); // Gets reference to "All Product" filter button
+const showMyProductsButton = document.getElementById('filter-my'); // Gets reference to "My Product" filter button
+const refreshButton = document.getElementById('btn-refresh'); // Gets reference to refresh button
 
-// State Variables
-let activeFilter = 'all';
-let activeCategory = '';
-let allProductsData = [];
+// State Variables <!-- JavaScript comment indicating state variables section -->
+let activeFilter = 'all'; // Stores the currently active filter ('all' or 'mine')
+let activeCategory = ''; // Stores the currently active category filter
+let allProductsData = []; // Array to store all product data (currently unused but reserved for future use)
 
-// Update filter button appearance
-function updateFilterButtonsAppearance() {
-  if (!showAllProductsButton || !showMyProductsButton) return;
+// Update filter button appearance <!-- JavaScript comment explaining filter button appearance update function -->
+function updateFilterButtonsAppearance() { // Defines function to update visual appearance of filter buttons
+  if (!showAllProductsButton || !showMyProductsButton) return; // Returns early if filter buttons don't exist
   
-  if (activeFilter === 'all') {
-    showAllProductsButton.className = 'bg-green-600 text-white px-4 py-2 rounded-md font-medium transition-colors hover:bg-green-700 cursor-pointer';
-    showMyProductsButton.className = 'bg-white text-gray-700 border border-gray-300 px-4 py-2 rounded-md font-medium transition-colors hover:bg-green-600 hover:text-white cursor-pointer';
-  } else {
-    showMyProductsButton.className = 'bg-green-600 text-white px-4 py-2 rounded-md font-medium transition-colors hover:bg-green-700 cursor-pointer';
-    showAllProductsButton.className = 'bg-white text-gray-700 border border-gray-300 px-4 py-2 rounded-md font-medium transition-colors hover:bg-green-600 hover:text-white cursor-pointer';
-  }
-}
+  if (activeFilter === 'all') { // Checks if "all" filter is active
+    showAllProductsButton.className = 'bg-green-600 text-white px-4 py-2 rounded-md font-medium transition-colors hover:bg-green-700 cursor-pointer'; // Sets active styling for "all" button (green background)
+    showMyProductsButton.className = 'bg-white text-gray-700 border border-gray-300 px-4 py-2 rounded-md font-medium transition-colors hover:bg-green-600 hover:text-white cursor-pointer'; // Sets inactive styling for "my" button (white background)
+  } else { // Handles "mine" filter being active
+    showMyProductsButton.className = 'bg-green-600 text-white px-4 py-2 rounded-md font-medium transition-colors hover:bg-green-700 cursor-pointer'; // Sets active styling for "my" button (green background)
+    showAllProductsButton.className = 'bg-white text-gray-700 border border-gray-300 px-4 py-2 rounded-md font-medium transition-colors hover:bg-green-600 hover:text-white cursor-pointer'; // Sets inactive styling for "all" button (white background)
+  } // Ends if-else statement
+} // Ends function
 
-// Show/hide page sections
-function displayPageSection({ showLoading = false, showError = false, showEmpty = false, showGrid = false }) {
-  loadingSpinner.classList.toggle('hidden', !showLoading);
-  errorMessage.classList.toggle('hidden', !showError);
-  emptyStateDisplay.classList.toggle('hidden', !showEmpty);
-  productGridContainer.classList.toggle('hidden', !showGrid);
+// Show/hide page sections <!-- JavaScript comment explaining page section display function -->
+function displayPageSection({ showLoading = false, showError = false, showEmpty = false, showGrid = false }) { // Defines function to control visibility of page sections using destructured parameters with defaults
+  loadingSpinner.classList.toggle('hidden', !showLoading); // Toggles hidden class on loading spinner based on showLoading parameter
+  errorMessage.classList.toggle('hidden', !showError); // Toggles hidden class on error message based on showError parameter
+  emptyStateDisplay.classList.toggle('hidden', !showEmpty); // Toggles hidden class on empty state based on showEmpty parameter
+  productGridContainer.classList.toggle('hidden', !showGrid); // Toggles hidden class on product grid based on showGrid parameter
   
-  if (showGrid) {
-    productGridContainer.className = 'grid grid-cols-1 lg:grid-cols-2 gap-6';
-  }
-}
+  if (showGrid) { // Checks if grid should be shown
+    productGridContainer.className = 'grid grid-cols-1 lg:grid-cols-2 gap-6'; // Sets grid layout classes (single column on mobile, two columns on large screens)
+  } // Ends if statement
+} // Ends function
 
-// Get readable category name
-function getReadableCategoryName(categoryCode) {
-  const categoryMapping = {
-    football_shirt: 'Football Shirt',
-    football_shoe: 'Football Shoe',
-    football_hat: 'Football Hat',
-    football_accessories: 'Football Accessories'
-  };
-  return categoryMapping[categoryCode] || categoryCode;
-}
+// Get readable category name <!-- JavaScript comment explaining category name conversion function -->
+function getReadableCategoryName(categoryCode) { // Defines function to convert category code to readable name
+  const categoryMapping = { // Creates object mapping category codes to readable names
+    football_shirt: 'Football Shirt', // Maps 'football_shirt' to 'Football Shirt'
+    football_shoe: 'Football Shoe', // Maps 'football_shoe' to 'Football Shoe'
+    football_hat: 'Football Hat', // Maps 'football_hat' to 'Football Hat'
+    football_accessories: 'Football Accessories' // Maps 'football_accessories' to 'Football Accessories'
+  }; // Ends category mapping object
+  return categoryMapping[categoryCode] || categoryCode; // Returns mapped name or original code if not found
+} // Ends function
 
-// Create product card element (horizontal layout with image on left)
-function buildProductCardElement(product) {
-  const articleElement = document.createElement('article');
-  articleElement.className = 'bg-white rounded-xl border border-gray-200 hover:shadow-md transition-all duration-200 overflow-hidden h-full flex flex-col';
+// Create product card element (horizontal layout with image on left) <!-- JavaScript comment explaining product card creation function -->
+function buildProductCardElement(product) { // Defines function to create a product card DOM element from product data
+  const articleElement = document.createElement('article'); // Creates new article element for product card
+  articleElement.className = 'bg-white rounded-xl border border-gray-200 hover:shadow-md transition-all duration-200 overflow-hidden h-full flex flex-col'; // Sets CSS classes for styling (white background, rounded corners, border, hover effect, transitions, full height, flex column)
 
-  const detailLink = "{% url 'main:show_product' 999999 %}".replace('999999', product.id);
-  const editLink = `/product/${product.id}/edit/`;
-  const deleteLink = `/product/${product.id}/delete/`;
-  const categoryLabel = getReadableCategoryName(product.category);
-  const isFeatured = product.is_featured;
+  const detailLink = "{% url 'main:show_product' 999999 %}".replace('999999', product.id); // Creates product detail page URL by replacing placeholder with product ID
+  const editLink = `/product/${product.id}/edit/`; // Creates product edit page URL using template literal
+  const deleteLink = `/product/${product.id}/delete/`; // Creates product delete page URL using template literal
+  const categoryLabel = getReadableCategoryName(product.category); // Gets readable category name using helper function
+  const isFeatured = product.is_featured; // Checks if product is featured
 
-  // Format price with thousand separator
-  const formattedPrice = new Intl.NumberFormat('id-ID').format(product.price);
+  // Format price with thousand separator <!-- JavaScript comment explaining price formatting -->
+  const formattedPrice = new Intl.NumberFormat('id-ID').format(product.price); // Formats price using Indonesian locale with thousand separators
 
-  const thumbnailHtml = product.thumbnail 
-    ? `<img src='${product.thumbnail}' alt='${product.name}' class='absolute inset-0 w-full h-full object-cover'>` 
-    : `<div class='absolute inset-0 bg-gray-100'></div>`;
+  const thumbnailHtml = product.thumbnail  // Checks if product has thumbnail image
+    ? `<img src='${product.thumbnail}' alt='${product.name}' class='absolute inset-0 w-full h-full object-cover'>`  // Creates image HTML if thumbnail exists
+    : `<div class='absolute inset-0 bg-gray-100'></div>`; // Creates placeholder div if thumbnail doesn't exist
 
-  const featuredBadge = isFeatured 
-    ? `<span class='absolute top-2 right-2 px-2 py-0.5 rounded text-[11px] font-medium bg-yellow-100 text-yellow-800'>Featured</span>` 
-    : '';
+  const featuredBadge = isFeatured  // Checks if product is featured
+    ? `<span class='absolute top-2 right-2 px-2 py-0.5 rounded text-[11px] font-medium bg-yellow-100 text-yellow-800'>Featured</span>`  // Creates featured badge HTML if product is featured
+    : ''; // Returns empty string if product is not featured
 
-  const editDeleteButtons = Number(CURRENT_USER_ID) === Number(product.user_id)
-    ? `<div class='flex items-center gap-3 text-sm'>
-        <button onclick="handleEditProduct(${product.id})" class='text-gray-600 hover:text-gray-800'>Edit</button>
-        <button onclick="handleDeleteProduct(${product.id})" class='text-red-600 hover:text-red-700'>Delete</button>
-      </div>`
-    : '';
-  // Truncate description to approximately 24 words
-  const words = product.description.split(' ');
-  const truncatedDesc = words.length > 24 
-    ? words.slice(0, 24).join(' ') + '...' 
-    : product.description;
+  const editDeleteButtons = Number(CURRENT_USER_ID) === Number(product.user_id) // Checks if current user owns the product
+    ? `<div class='flex items-center gap-3 text-sm'> <!-- Creates edit/delete buttons container if user owns product -->
+        <button onclick="handleEditProduct(${product.id})" class='text-gray-600 hover:text-gray-800'>Edit</button> <!-- Edit button with onclick handler -->
+        <button onclick="handleDeleteProduct(${product.id})" class='text-red-600 hover:text-red-700'>Delete</button> <!-- Delete button with onclick handler -->
+      </div>` // Ends buttons container
+    : ''; // Returns empty string if user doesn't own product
+  // Truncate description to approximately 24 words <!-- JavaScript comment explaining description truncation -->
+  const words = product.description.split(' '); // Splits description into array of words
+  const truncatedDesc = words.length > 24  // Checks if description has more than 24 words
+    ? words.slice(0, 24).join(' ') + '...'  // Truncates to first 24 words and adds ellipsis
+    : product.description; // Returns full description if 24 words or less
 
-  const completeCardHtml = `
-    <div class="flex flex-row items-stretch flex-1">
-      <!-- Thumbnail (left) -->
-      <a href="${detailLink}" class="w-40 md:w-56 lg:w-64 relative block self-stretch">
-        ${thumbnailHtml}
+  const completeCardHtml = ` <!-- Starts template literal for complete card HTML -->
+    <div class="flex flex-row items-stretch flex-1"> <!-- Container with horizontal flex layout, stretched items, flexible growth -->
+      <!-- Thumbnail (left) --> <!-- HTML comment indicating thumbnail section -->
+      <a href="${detailLink}" class="w-40 md:w-56 lg:w-64 relative block self-stretch"> <!-- Link to product detail with responsive width, relative positioning, block display, self-stretch -->
+        ${thumbnailHtml} <!-- Inserts thumbnail HTML (image or placeholder) -->
         
-        <!-- Category chip -->
-        <span class="absolute top-2 left-2 px-2 py-0.5 rounded text-[11px] font-medium bg-blue-600 text-white">
-          ${categoryLabel}
-        </span>
+        <!-- Category chip --> <!-- HTML comment indicating category badge -->
+        <span class="absolute top-2 left-2 px-2 py-0.5 rounded text-[11px] font-medium bg-blue-600 text-white"> <!-- Category badge with absolute positioning, padding, rounded corners, small text, blue background, white text -->
+          ${categoryLabel} <!-- Inserts category label -->
+        </span> <!-- Ends category badge -->
         
-        ${featuredBadge}
-      </a>
+        ${featuredBadge} <!-- Inserts featured badge HTML if product is featured -->
+      </a> <!-- Ends thumbnail link -->
 
-      <!-- Text (right) -->
-      <div class="flex-1 p-4 sm:p-5 flex flex-col justify-between">
-        <div>
-          <h3 class="text-lg font-semibold text-gray-900 leading-snug mb-1">
-            <a href="${detailLink}" class="hover:text-blue-600">
-              ${product.name}
-            </a>
-          </h3>
+      <!-- Text (right) --> <!-- HTML comment indicating text content section -->
+      <div class="flex-1 p-4 sm:p-5 flex flex-col justify-between"> <!-- Text container with flexible growth, padding, flex column layout, space between -->
+        <div> <!-- Container for product information -->
+          <h3 class="text-lg font-semibold text-gray-900 leading-snug mb-1"> <!-- Product name heading with large text, semibold weight, dark gray color, tight line height, bottom margin -->
+            <a href="${detailLink}" class="hover:text-blue-600"> <!-- Link to product detail with hover effect -->
+              ${product.name} <!-- Inserts product name -->
+            </a> <!-- Ends product name link -->
+          </h3> <!-- Ends product name heading -->
 
-          <div class="text-base font-semibold text-gray-900 mb-2">
-            Rp ${formattedPrice}
-          </div>
+          <div class="text-base font-semibold text-gray-900 mb-2"> <!-- Price container with base text size, semibold weight, dark gray color, bottom margin -->
+            Rp ${formattedPrice} <!-- Displays formatted price with currency prefix -->
+          </div> <!-- Ends price container -->
 
-          <p class="text-gray-600 text-sm leading-relaxed line-clamp-3 mb-3">
-            ${truncatedDesc}
-          </p>
-        </div>
+          <p class="text-gray-600 text-sm leading-relaxed line-clamp-3 mb-3"> <!-- Product description paragraph with gray color, small text, relaxed line height, max 3 lines, bottom margin -->
+            ${truncatedDesc} <!-- Inserts truncated description -->
+          </p> <!-- Ends description paragraph -->
+        </div> <!-- Ends product information container -->
 
-        <div class="pt-3 border-t border-gray-100 flex items-center justify-between">
-          <a href="${detailLink}" class="text-blue-600 hover:text-blue-700 font-medium text-sm">
-            Read more →
-          </a>
+        <div class="pt-3 border-t border-gray-100 flex items-center justify-between"> <!-- Action bar container with top padding, top border, flex layout, centered items, space between -->
+          <a href="${detailLink}" class="text-blue-600 hover:text-blue-700 font-medium text-sm"> <!-- Link to product detail with blue color, hover effect, medium weight, small text -->
+            Read more → <!-- Link text with arrow -->
+          </a> <!-- Ends read more link -->
 
-          ${editDeleteButtons}
-        </div>
-      </div>
-    </div>
-  `;
+          ${editDeleteButtons} <!-- Inserts edit/delete buttons if user owns product -->
+        </div> <!-- Ends action bar container -->
+      </div> <!-- Ends text container -->
+    </div> <!-- Ends card content container -->
+  `; // Ends template literal
 
-  articleElement.innerHTML = completeCardHtml;
-  return articleElement;
-}
+  articleElement.innerHTML = completeCardHtml; // Sets the inner HTML of article element to complete card HTML
+  return articleElement; // Returns the created article element
+} // Ends function
 
-// Render all product cards
-function renderAllProductCards(products) {
-  productGridContainer.innerHTML = '';
-  products.forEach(product => {
-    const cardElement = buildProductCardElement(product);
-    productGridContainer.appendChild(cardElement);
-  });
-}
+// Render all product cards <!-- JavaScript comment explaining product cards rendering function -->
+function renderAllProductCards(products) { // Defines function to render all product cards in the grid
+  productGridContainer.innerHTML = ''; // Clears existing content in product grid container
+  products.forEach(product => { // Iterates over each product in the array
+    const cardElement = buildProductCardElement(product); // Creates product card element using helper function
+    productGridContainer.appendChild(cardElement); // Appends card element to product grid container
+  }); // Ends forEach loop
+} // Ends function
 
-// Filter and display products
-async function filterAndDisplayProducts() {
-  try {
-    displayPageSection({ showLoading: true });
-    updateFilterButtonsAppearance();
+// Filter and display products <!-- JavaScript comment explaining product filtering and display function -->
+async function filterAndDisplayProducts() { // Defines asynchronous function to filter and display products
+  try { // Starts try block for error handling
+    displayPageSection({ showLoading: true }); // Shows loading spinner
+    updateFilterButtonsAppearance(); // Updates filter button appearances
 
-    const params = new URLSearchParams();
+    const params = new URLSearchParams(); // Creates URLSearchParams object for query parameters
     
-    if (activeFilter === 'mine') {
-      params.append('filter', 'mine');
-    }
+    if (activeFilter === 'mine') { // Checks if "mine" filter is active
+      params.append('filter', 'mine'); // Appends 'filter=mine' to query parameters
+    } // Ends if statement
     
-    if (activeCategory) {
-      params.append('category', activeCategory);
-    }
+    if (activeCategory) { // Checks if category filter is active
+      params.append('category', activeCategory); // Appends category to query parameters
+    } // Ends if statement
     
-    const response = await fetch(`${PRODUCTS_API_ENDPOINT}?${params.toString()}`);
-    if (!response.ok) {
-      throw new Error('Failed to fetch products');
-    }
+    const response = await fetch(`${PRODUCTS_API_ENDPOINT}?${params.toString()}`); // Makes asynchronous fetch request to API with query parameters
+    if (!response.ok) { // Checks if response was not successful
+      throw new Error('Failed to fetch products'); // Throws error if request failed
+    } // Ends if statement
     
-    const products = await response.json();
+    const products = await response.json(); // Parses JSON response from server
     
-    if (products.length === 0) {
-      displayPageSection({ showEmpty: true });
-    } else {
-      renderAllProductCards(products);
-      displayPageSection({ showGrid: true });
-    }
-  } catch (error) {
-    console.error('Error fetching products:', error);
-    displayPageSection({ showError: true });
-    errorMessage.textContent = error.message;
-  }
-}
+    if (products.length === 0) { // Checks if no products were returned
+      displayPageSection({ showEmpty: true }); // Shows empty state
+    } else { // Handles case when products exist
+      renderAllProductCards(products); // Renders all product cards
+      displayPageSection({ showGrid: true }); // Shows product grid
+    } // Ends if-else statement
+  } catch (error) { // Catches any errors that occur
+    console.error('Error fetching products:', error); // Logs error to console
+    displayPageSection({ showError: true }); // Shows error message
+    errorMessage.textContent = error.message; // Sets error message text
+  } // Ends catch block
+} // Ends function
 
-// Fetch products data from server
-async function fetchProductsFromServer() {
-  filterAndDisplayProducts();
-}
+// Fetch products data from server <!-- JavaScript comment explaining products fetching function -->
+async function fetchProductsFromServer() { // Defines asynchronous function to fetch products from server
+  filterAndDisplayProducts(); // Calls filter and display function
+} // Ends function
 
-// Event handlers
-function handleShowAllProductsClick() {
-  activeFilter = 'all';
-  filterAndDisplayProducts();
-}
+// Event handlers <!-- JavaScript comment indicating event handlers section -->
+function handleShowAllProductsClick() { // Defines function to handle "All Products" button click
+  activeFilter = 'all'; // Sets active filter to 'all'
+  filterAndDisplayProducts(); // Calls filter and display function
+} // Ends function
 
-function handleShowMyProductsClick() {
-  activeFilter = 'mine';
-  filterAndDisplayProducts();
-}
+function handleShowMyProductsClick() { // Defines function to handle "My Products" button click
+  activeFilter = 'mine'; // Sets active filter to 'mine'
+  filterAndDisplayProducts(); // Calls filter and display function
+} // Ends function
 
-// Get CSRF token
-function getCookie(name) {
-    const value = `; ${document.cookie}`;
-    const parts = value.split(`; ${name}=`);
-    if (parts.length === 2) return parts.pop().split(';').shift();
-}
+// Get CSRF token <!-- JavaScript comment explaining CSRF token retrieval function -->
+function getCookie(name) { // Defines function to get cookie value by name
+    const value = `; ${document.cookie}`; // Gets all cookies as string with prefix
+    const parts = value.split(`; ${name}=`); // Splits cookies string by cookie name
+    if (parts.length === 2) return parts.pop().split(';').shift(); // Returns cookie value if found
+} // Ends function
 
-// Handle delete product
-function handleDeleteProduct(productId) {
-  if (typeof openDeleteModal === 'function') {
-    openDeleteModal(productId); // just opens the modal
-  } else {
-    console.error('openDeleteModal not found');
-    showToast('Error', 'Failed to open confirmation modal', 'error');
-  }
-}
+// Handle delete product <!-- JavaScript comment explaining delete product handler function -->
+function handleDeleteProduct(productId) { // Defines function to handle product deletion
+  if (typeof openDeleteModal === 'function') { // Checks if openDeleteModal function exists
+    openDeleteModal(productId); // just opens the modal <!-- Calls openDeleteModal function with product ID -->
+  } else { // Handles case when function doesn't exist
+    console.error('openDeleteModal not found'); // Logs error to console
+    showToast('Error', 'Failed to open confirmation modal', 'error'); // Shows error toast notification
+  } // Ends if-else statement
+} // Ends function
 
-// Handle edit product
-function handleEditProduct(productId) {
-    // Call the showEditModal function from modal.html
-    if (typeof showEditModal === 'function') {
-        showEditModal(productId);
-    } else {
-        console.error('showEditModal function not found');
-        showToast('Error', 'Failed to open edit modal', 'error');
-    }
-}
+// Handle edit product <!-- JavaScript comment explaining edit product handler function -->
+function handleEditProduct(productId) { // Defines function to handle product editing
+    // Call the showEditModal function from modal.html <!-- Comment explaining function call -->
+    if (typeof showEditModal === 'function') { // Checks if showEditModal function exists
+        showEditModal(productId); // Calls showEditModal function with product ID
+    } else { // Handles case when function doesn't exist
+        console.error('showEditModal function not found'); // Logs error to console
+        showToast('Error', 'Failed to open edit modal', 'error'); // Shows error toast notification
+    } // Ends if-else statement
+} // Ends function
 
-// Function to show toast messages
-function showToast(title, message, type) {
-    const event = new CustomEvent('show-toast', {
-        detail: { title, message, type }
-    });
-    document.dispatchEvent(event);
-}
+// Function to show toast messages <!-- JavaScript comment explaining toast message function -->
+function showToast(title, message, type) { // Defines function to show toast notifications
+    const event = new CustomEvent('show-toast', { // Creates custom event for toast notification
+        detail: { title, message, type } // Includes toast data in event detail
+    }); // Ends custom event creation
+    document.dispatchEvent(event); // Dispatches custom event to notify toast system
+} // Ends function
 
-// Initialize page
-function initializePage() {
-  showAllProductsButton.addEventListener('click', handleShowAllProductsClick);
-  showMyProductsButton.addEventListener('click', handleShowMyProductsClick);
-  refreshButton.addEventListener('click', fetchProductsFromServer);
+// Initialize page <!-- JavaScript comment explaining page initialization function -->
+function initializePage() { // Defines function to initialize page functionality
+  showAllProductsButton.addEventListener('click', handleShowAllProductsClick); // Adds click event listener to "All Products" button
+  showMyProductsButton.addEventListener('click', handleShowMyProductsClick); // Adds click event listener to "My Products" button
+  refreshButton.addEventListener('click', fetchProductsFromServer); // Adds click event listener to refresh button
   
-  // Listen for category changes from navbar
-  document.addEventListener('categoryChanged', function(e) {
-    activeCategory = e.detail.category;
-    filterAndDisplayProducts();
-  });
+  // Listen for category changes from navbar <!-- Comment explaining category change listener -->
+  document.addEventListener('categoryChanged', function(e) { // Adds event listener for category change custom event
+    activeCategory = e.detail.category; // Updates active category from event detail
+    filterAndDisplayProducts(); // Calls filter and display function
+  }); // Ends event listener
   
-  // Check URL for initial category
-  const urlParams = new URLSearchParams(window.location.search);
-  activeCategory = urlParams.get('category') || '';
+  // Check URL for initial category <!-- Comment explaining URL category check -->
+  const urlParams = new URLSearchParams(window.location.search); // Gets URL search parameters
+  activeCategory = urlParams.get('category') || ''; // Gets category parameter from URL or empty string
   
-  fetchProductsFromServer();
-}
+  fetchProductsFromServer(); // Fetches products from server on page load
+} // Ends function
 
-// Start application
-initializePage();
-document.addEventListener('productsChanged', fetchProductsFromServer);
-document.addEventListener('productAdded', function() {
-    fetchProductsFromServer();
-});
-</script>
-{% endblock content %}
+// Start application <!-- JavaScript comment indicating application start -->
+initializePage(); // Calls initialization function to start application
+document.addEventListener('productsChanged', fetchProductsFromServer); // Adds event listener for products changed custom event to refresh products
+document.addEventListener('productAdded', function() { // Adds event listener for product added custom event
+    fetchProductsFromServer(); // Fetches products from server when product is added
+}); // Ends event listener
+</script> <!-- Ends JavaScript code block -->
+{% endblock content %} <!-- Ends the content block -->

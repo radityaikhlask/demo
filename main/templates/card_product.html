@@ -1,60 +1,60 @@
-{% load static humanize %}
-<article class="bg-white rounded-xl border border-gray-200 hover:shadow-md transition-all duration-200 overflow-hidden h-full flex flex-col">
-  <!-- Always side-by-side -->
-  <div class="flex flex-row items-stretch flex-1">
-    <!-- Thumbnail (left) -->
-    <a href="{% url 'main:show_product' product.id %}"
-       class="w-40 md:w-56 lg:w-64 relative block self-stretch">
-      {% if product.thumbnail %}
-        <img src="{{ product.thumbnail }}" alt="{{ product.name }}"
-             class="absolute inset-0 w-full h-full object-cover">
-      {% else %}
-        <div class="absolute inset-0 bg-gray-100"></div>
-      {% endif %}
+{% load static humanize %} <!-- Loads Django static files and humanize template tag libraries for static file references and number formatting -->
+<article class="bg-white rounded-xl border border-gray-200 hover:shadow-md transition-all duration-200 overflow-hidden h-full flex flex-col"> <!-- Article element for product card with white background, rounded corners, border, hover shadow effect, transitions, overflow hidden, full height, flex column layout -->
+  <!-- Always side-by-side --> <!-- HTML comment indicating side-by-side layout -->
+  <div class="flex flex-row items-stretch flex-1"> <!-- Container with horizontal flex layout, stretched items, flexible growth -->
+    <!-- Thumbnail (left) --> <!-- HTML comment indicating thumbnail section on left -->
+    <a href="{% url 'main:show_product' product.id %}" <!-- Link to product detail page using Django URL template tag with product ID -->
+       class="w-40 md:w-56 lg:w-64 relative block self-stretch"> <!-- Responsive width (small on mobile, medium on tablet, large on desktop), relative positioning, block display, self-stretch -->
+      {% if product.thumbnail %} <!-- Django template conditional check if product has thumbnail image -->
+        <img src="{{ product.thumbnail }}" alt="{{ product.name }}" <!-- Product thumbnail image with source and alt text from product object -->
+             class="absolute inset-0 w-full h-full object-cover"> <!-- Absolute positioning filling container, full width and height, object-cover to maintain aspect ratio -->
+      {% else %} <!-- Django template else block for products without thumbnail -->
+        <div class="absolute inset-0 bg-gray-100"></div> <!-- Placeholder div with gray background, absolute positioning filling container -->
+      {% endif %} <!-- Ends Django if-else block -->
 
-      <!-- Category chip -->
-      <span class="absolute top-2 left-2 px-2 py-0.5 rounded text-[11px] font-medium bg-blue-600 text-white">
-        {{ product.get_category_display }}
-      </span>
+      <!-- Category chip --> <!-- HTML comment indicating category badge -->
+      <span class="absolute top-2 left-2 px-2 py-0.5 rounded text-[11px] font-medium bg-blue-600 text-white"> <!-- Category badge with absolute positioning, padding, rounded corners, very small text, medium weight, blue background, white text -->
+        {{ product.get_category_display }} <!-- Displays human-readable category name using Django model method -->
+      </span> <!-- Ends category badge -->
 
-      {% if product.is_featured %}
-        <span class="absolute top-2 right-2 px-2 py-0.5 rounded text-[11px] font-medium bg-yellow-100 text-yellow-800">
-          Featured
-        </span>
-      {% endif %}
-    </a>
+      {% if product.is_featured %} <!-- Django template conditional check if product is featured -->
+        <span class="absolute top-2 right-2 px-2 py-0.5 rounded text-[11px] font-medium bg-yellow-100 text-yellow-800"> <!-- Featured badge with absolute positioning, padding, rounded corners, very small text, medium weight, yellow background, dark yellow text -->
+          Featured <!-- Featured badge text -->
+        </span> <!-- Ends featured badge -->
+      {% endif %} <!-- Ends Django if block -->
+    </a> <!-- Ends thumbnail link -->
 
-    <!-- Text (right) -->
-    <div class="flex-1 p-4 sm:p-5 flex flex-col justify-between">
-      <div>
-        <h3 class="text-lg font-semibold text-gray-900 leading-snug mb-1">
-          <a href="{% url 'main:show_product' product.id %}" class="hover:text-blue-600">
-            {{ product.name }}
-          </a>
-        </h3>
+    <!-- Text (right) --> <!-- HTML comment indicating text content section on right -->
+    <div class="flex-1 p-4 sm:p-5 flex flex-col justify-between"> <!-- Text container with flexible growth, responsive padding, flex column layout, space between -->
+      <div> <!-- Container for product information -->
+        <h3 class="text-lg font-semibold text-gray-900 leading-snug mb-1"> <!-- Product name heading with large text, semibold weight, dark gray color, tight line height, bottom margin -->
+          <a href="{% url 'main:show_product' product.id %}" class="hover:text-blue-600"> <!-- Link to product detail page with hover effect changing text to blue -->
+            {{ product.name }} <!-- Displays product name from product object -->
+          </a> <!-- Ends product name link -->
+        </h3> <!-- Ends product name heading -->
 
-        <div class="text-base font-semibold text-gray-900 mb-2">
-          Rp {{ product.price|intcomma }}
-        </div>
+        <div class="text-base font-semibold text-gray-900 mb-2"> <!-- Price container with base text size, semibold weight, dark gray color, bottom margin -->
+          Rp {{ product.price|intcomma }} <!-- Displays product price with currency prefix and thousand separators using Django intcomma filter -->
+        </div> <!-- Ends price container -->
 
-        <!-- Clamp deskripsi supaya maksimal 3 baris -->
-        <p class="text-gray-600 text-sm leading-relaxed line-clamp-3 mb-3">
-          {{ product.description|truncatewords:24 }}
-        </p>
-      </div>
+        <!-- Clamp deskripsi supaya maksimal 3 baris --> <!-- HTML comment explaining description clamping to maximum 3 lines -->
+        <p class="text-gray-600 text-sm leading-relaxed line-clamp-3 mb-3"> <!-- Product description paragraph with gray color, small text, relaxed line height, maximum 3 lines, bottom margin -->
+          {{ product.description|truncatewords:24 }} <!-- Displays product description truncated to 24 words using Django truncatewords filter -->
+        </p> <!-- Ends description paragraph -->
+      </div> <!-- Ends product information container -->
 
-      <div class="pt-3 border-t border-gray-100 flex items-center justify-between">
-        <a href="{% url 'main:show_product' product.id %}" class="text-blue-600 hover:text-blue-700 font-medium text-sm">
-          Read more →
-        </a>
+      <div class="pt-3 border-t border-gray-100 flex items-center justify-between"> <!-- Action bar container with top padding, top border, flex layout, centered items, space between -->
+        <a href="{% url 'main:show_product' product.id %}" class="text-blue-600 hover:text-blue-700 font-medium text-sm"> <!-- Link to product detail page with blue color, hover effect, medium weight, small text -->
+          Read more → <!-- Link text with arrow -->
+        </a> <!-- Ends read more link -->
 
-        {% if user.is_authenticated and product.user == user %}
-          <div class="flex items-center gap-3 text-sm">
-            <a href="/product/{{ product.id }}/edit/" class="text-gray-600 hover:text-gray-800">Edit</a>
-            <a href="/product/{{ product.id }}/delete/" class="text-red-600 hover:text-red-700">Delete</a>
-          </div>
-        {% endif %}
-      </div>
-    </div>
-  </div>
-</article>
+        {% if user.is_authenticated and product.user == user %} <!-- Django template conditional check if user is logged in and owns the product -->
+          <div class="flex items-center gap-3 text-sm"> <!-- Container for edit/delete buttons with flex layout, centered items, gap between, small text -->
+            <a href="/product/{{ product.id }}/edit/" class="text-gray-600 hover:text-gray-800">Edit</a> <!-- Edit product link with gray color, hover effect, using product ID in URL -->
+            <a href="/product/{{ product.id }}/delete/" class="text-red-600 hover:text-red-700">Delete</a> <!-- Delete product link with red color, hover effect, using product ID in URL -->
+          </div> <!-- Ends edit/delete buttons container -->
+        {% endif %} <!-- Ends Django if block -->
+      </div> <!-- Ends action bar container -->
+    </div> <!-- Ends text container -->
+  </div> <!-- Ends side-by-side container -->
+</article> <!-- Ends product card article element -->

@@ -1,47 +1,47 @@
-.form-style form input, form textarea, form select {
-    width: 100%;
-    padding: 0.5rem;
-    border: 2px solid #bcbcbc;
-    border-radius: 0.375rem;
-}
-.form-style form input:focus, form textarea:focus, form select:focus {
-    outline: none;
-    border-color: #16a34a;
-    box-shadow: 0 0 0 3px #16a34a;
-}
+.form-style form input, form textarea, form select { /* Selects all input, textarea, and select elements inside forms within elements with class 'form-style' */
+    width: 100%; /* Sets width to 100% of parent container */
+    padding: 0.5rem; /* Adds padding of 0.5rem (8px) on all sides */
+    border: 2px solid #bcbcbc; /* Sets 2px solid border with light gray color */
+    border-radius: 0.375rem; /* Sets border radius of 0.375rem (6px) for rounded corners */
+} /* Ends CSS rule for form inputs, textareas, and selects */
+.form-style form input:focus, form textarea:focus, form select:focus { /* Selects focused state of input, textarea, and select elements inside forms within elements with class 'form-style' */
+    outline: none; /* Removes default browser outline on focus */
+    border-color: #16a34a; /* Changes border color to green (#16a34a) when focused */
+    box-shadow: 0 0 0 3px #16a34a; /* Adds green box shadow (3px spread) for focus indication */
+} /* Ends CSS rule for focused form inputs, textareas, and selects */
 
-.form-style input[type="checkbox"] {
-    width: 1.25rem;
-    height: 1.25rem;
-    padding: 0;
-    border: 2px solid #d1d5db;
-    border-radius: 0.375rem;
-    background-color: white;
-    cursor: pointer;
-    position: relative;
-    appearance: none;
-    -webkit-appearance: none;
-    -moz-appearance: none;
-}
+.form-style input[type="checkbox"] { /* Selects checkbox input elements within elements with class 'form-style' */
+    width: 1.25rem; /* Sets width to 1.25rem (20px) */
+    height: 1.25rem; /* Sets height to 1.25rem (20px) */
+    padding: 0; /* Removes all padding */
+    border: 2px solid #d1d5db; /* Sets 2px solid border with gray color */
+    border-radius: 0.375rem; /* Sets border radius of 0.375rem (6px) for rounded corners */
+    background-color: white; /* Sets background color to white */
+    cursor: pointer; /* Changes cursor to pointer on hover */
+    position: relative; /* Sets positioning context to relative for absolute positioning of children */
+    appearance: none; /* Removes default browser checkbox appearance */
+    -webkit-appearance: none; /* Removes default WebKit checkbox appearance for Safari/Chrome */
+    -moz-appearance: none; /* Removes default Firefox checkbox appearance */
+} /* Ends CSS rule for checkbox inputs */
 
-.form-style input[type="checkbox"]:checked {
-    background-color: #16a34a;
-    border-color: #16a34a;
-}
+.form-style input[type="checkbox"]:checked { /* Selects checked state of checkbox input elements within elements with class 'form-style' */
+    background-color: #16a34a; /* Changes background color to green when checked */
+    border-color: #16a34a; /* Changes border color to green when checked */
+} /* Ends CSS rule for checked checkboxes */
 
-.form-style input[type="checkbox"]:checked::after {
-    content: '✓';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    color: white;
-    font-weight: bold;
-    font-size: 0.875rem;
-}
+.form-style input[type="checkbox"]:checked::after { /* Selects ::after pseudo-element of checked checkbox input elements within elements with class 'form-style' */
+    content: '✓'; /* Adds checkmark character (✓) as content */
+    position: absolute; /* Positions checkmark absolutely within relative parent */
+    top: 50%; /* Positions checkmark at 50% from top */
+    left: 50%; /* Positions checkmark at 50% from left */
+    transform: translate(-50%, -50%); /* Centers checkmark using transform */
+    color: white; /* Sets checkmark color to white */
+    font-weight: bold; /* Sets checkmark font weight to bold */
+    font-size: 0.875rem; /* Sets checkmark font size to 0.875rem (14px) */
+} /* Ends CSS rule for checkmark in checked checkboxes */
 
-.form-style input[type="checkbox"]:focus {
-    outline: none;
-    border-color: #16a34a;
-    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.1);
-}
+.form-style input[type="checkbox"]:focus { /* Selects focused state of checkbox input elements within elements with class 'form-style' */
+    outline: none; /* Removes default browser outline on focus */
+    border-color: #16a34a; /* Changes border color to green when focused */
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.1); /* Adds subtle green box shadow (3px spread, 10% opacity) for focus indication */
+} /* Ends CSS rule for focused checkboxes */

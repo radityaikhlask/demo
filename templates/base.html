@@ -1,68 +1,68 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+{% load static %} <!-- Loads Django static files template tag library for static file references -->
+<!DOCTYPE html> <!-- HTML5 document type declaration -->
+<html lang="en"> <!-- HTML root element with English language attribute -->
+  <head> <!-- Document head section containing metadata and external resources -->
+    <meta charset="UTF-8" /> <!-- Character encoding declaration (UTF-8) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- Viewport meta tag for responsive design, sets initial scale to 1.0 -->
 
-    {% block meta %}{% endblock meta %}
+    {% block meta %}{% endblock meta %} <!-- Django template block for page-specific metadata (title, etc.) -->
 
-    <!-- Tailwind + global styles -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="{% static 'css/global.css' %}" />
+    <!-- Tailwind + global styles --> <!-- HTML comment indicating external stylesheet section -->
+    <script src="https://cdn.tailwindcss.com"></script> <!-- Tailwind CSS CDN script for utility-first CSS framework -->
+    <link rel="stylesheet" href="{% static 'css/global.css' %}" /> <!-- Links to global custom CSS stylesheet using Django static file URL -->
 
-    {% block extra_head %}{% endblock extra_head %}
-  </head>
-  <body class="bg-gray-50 text-gray-900">
-    {% block content %}{% endblock content %}
+    {% block extra_head %}{% endblock extra_head %} <!-- Django template block for additional head content (extra styles, scripts, etc.) -->
+  </head> <!-- Ends document head section -->
+  <body class="bg-gray-50 text-gray-900"> <!-- Document body with Tailwind CSS classes: light gray background, dark gray text -->
+    {% block content %}{% endblock content %} <!-- Django template block for main page content -->
 
-    {# Toast UI; toast.js is loaded inside this include #}
-    {% include 'toast.html' %}
+    {# Toast UI; toast.js is loaded inside this include #} <!-- Django template comment explaining toast UI inclusion -->
+    {% include 'toast.html' %} <!-- Includes toast.html template for toast notification UI -->
 
-    {# Modals you already use elsewhere #}
-    {% include 'modal.html' %}
-    {% include 'delete_modal.html' %}
+    {# Modals you already use elsewhere #} <!-- Django template comment explaining modal inclusions -->
+    {% include 'modal.html' %} <!-- Includes modal.html template for product creation/editing modal -->
+    {% include 'delete_modal.html' %} <!-- Includes delete_modal.html template for product deletion confirmation modal -->
 
-    {# --- Logout Option B: show toast first, then submit a real POST --- #}
-    <form id="logout-form" action="{% url 'main:logout' %}" method="post" class="hidden">
-      {% csrf_token %}
-    </form>
+    {# --- Logout Option B: show toast first, then submit a real POST --- #} <!-- Django template comment explaining logout form implementation -->
+    <form id="logout-form" action="{% url 'main:logout' %}" method="post" class="hidden"> <!-- Hidden logout form with ID, POST method, Django URL action for logout -->
+      {% csrf_token %} <!-- Django CSRF token for security against cross-site request forgery attacks -->
+    </form> <!-- Ends logout form -->
 
-    <script>
-      document.addEventListener('DOMContentLoaded', function () {
-        // Ensure toast is available
-        if (typeof window.showToast !== 'function') {
-          console.warn('showToast not found. Make sure toast.html includes toast.js and appears before this script.');
-        }
+    <script> <!-- Starts JavaScript code block -->
+      document.addEventListener('DOMContentLoaded', function () { // Waits for DOM to be fully loaded before executing code
+        // Ensure toast is available <!-- JavaScript comment explaining toast availability check -->
+        if (typeof window.showToast !== 'function') { // Checks if showToast function is available globally
+          console.warn('showToast not found. Make sure toast.html includes toast.js and appears before this script.'); // Logs warning to console if showToast function is not found
+        } // Ends if statement
 
-        // Intercept ANY link pointing to your logout URL (desktop & mobile)
-        const selector = 'a[href="{% url "main:logout" %}"]';
+        // Intercept ANY link pointing to your logout URL (desktop & mobile) <!-- JavaScript comment explaining logout link interception -->
+        const selector = 'a[href="{% url "main:logout" %}"]'; // Creates CSS selector for logout links using Django URL template tag
 
-        // Event delegation covers links added later (e.g., mobile menus)
-        document.body.addEventListener('click', function (e) {
-          const a = e.target.closest(selector);
-          if (!a) return;
+        // Event delegation covers links added later (e.g., mobile menus) <!-- JavaScript comment explaining event delegation -->
+        document.body.addEventListener('click', function (e) { // Adds click event listener to body element for event delegation
+          const a = e.target.closest(selector); // Finds closest ancestor element matching logout link selector
+          if (!a) return; // Returns early if no logout link was clicked
 
-          e.preventDefault();
+          e.preventDefault(); // Prevents default link navigation behavior
 
-          if (typeof showToast === 'function') {
-            // Show toast on the current page
-            showToast('Logged out', 'See you next time!', 'success', 1200);
-          }
+          if (typeof showToast === 'function') { // Checks if showToast function is available
+            // Show toast on the current page <!-- JavaScript comment explaining toast display -->
+            showToast('Logged out', 'See you next time!', 'success', 1200); // Displays success toast notification with message and duration
+          } // Ends if statement
 
-          // Submit real logout (POST) shortly after
-          setTimeout(function () {
-            const form = document.getElementById('logout-form');
-            if (!form) {
-              console.error('Logout form not found');
-              return;
-            }
-            form.submit();
-          }, 900);
-        });
-      });
-    </script>
+          // Submit real logout (POST) shortly after <!-- JavaScript comment explaining logout form submission -->
+          setTimeout(function () { // Sets timeout to delay form submission
+            const form = document.getElementById('logout-form'); // Gets reference to logout form element
+            if (!form) { // Checks if form element exists
+              console.error('Logout form not found'); // Logs error to console if form not found
+              return; // Returns early if form not found
+            } // Ends if statement
+            form.submit(); // Submits logout form to perform actual logout
+          }, 900); // Timeout duration in milliseconds (900ms delay)
+        }); // Ends click event listener
+      }); // Ends DOMContentLoaded event listener
+    </script> <!-- Ends JavaScript code block -->
 
-    {% block extra_scripts %}{% endblock extra_scripts %}
-  </body>
-</html>
+    {% block extra_scripts %}{% endblock extra_scripts %} <!-- Django template block for additional JavaScript scripts -->
+  </body> <!-- Ends document body section -->
+</html> <!-- Ends HTML root element -->

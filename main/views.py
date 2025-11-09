@@ -281,7 +281,7 @@ def update_product_entry_ajax(request, id):
 def delete_product_entry_ajax(request, id):
     if not request.user.is_authenticated:
         return JsonResponse({"ok": False, "error": "Authentication required"}, status=401)
-        
+
     try:
         product = Product.objects.get(pk=id, user=request.user)
         product.delete()

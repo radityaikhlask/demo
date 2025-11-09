@@ -1,108 +1,108 @@
-{% extends 'base.html' %}
-{% load static %}
-{% load static humanize %}
+{% extends 'base.html' %} <!-- Extends the base template to inherit common layout and structure -->
+{% load static %} <!-- Loads Django static files template tag library for static file references -->
+{% load static humanize %} <!-- Loads Django static files and humanize template tag libraries (duplicate load, but safe) -->
 
-{% block meta %}
-<title>{{ product.name }} - Chelsea Football Shop</title>
-{% endblock meta %}
+{% block meta %} <!-- Starts the meta block for page metadata -->
+<title>{{ product.name }} - Chelsea Football Shop</title> <!-- Sets the page title using product name and site name -->
+{% endblock meta %} <!-- Ends the meta block -->
 
-{% block content %}
-<div class="bg-gray-50 w-full min-h-screen">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+{% block content %} <!-- Starts the content block for main page content -->
+<div class="bg-gray-50 w-full min-h-screen"> <!-- Full-width container with gray background, minimum full screen height -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8"> <!-- Container with max width, centered, responsive horizontal padding, vertical padding -->
         
-        <!-- Back Navigation -->
-        <div class="mb-6">
-            <a href="{% url 'main:show_main' %}" class="text-gray-600 hover:text-gray-900 font-medium transition-colors">
-                ← Back to Product
-            </a>
-        </div>
+        <!-- Back Navigation --> <!-- HTML comment indicating back navigation section -->
+        <div class="mb-6"> <!-- Container with bottom margin -->
+            <a href="{% url 'main:show_main' %}" class="text-gray-600 hover:text-gray-900 font-medium transition-colors"> <!-- Link to main page using Django URL template tag, gray text, hover effect, medium weight, color transition -->
+                ← Back to Product <!-- Link text with left arrow -->
+            </a> <!-- Ends back link -->
+        </div> <!-- Ends back navigation container -->
 
-        <!-- Loading State -->
-        <div id="loading-state" class="bg-white rounded-lg border border-gray-200 p-12 text-center">
-            <svg class="animate-spin h-8 w-8 text-green-600 inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
-            </svg>
-            <p class="text-gray-600 mt-3">Loading product detail...</p>
-        </div>
+        <!-- Loading State --> <!-- HTML comment indicating loading state section -->
+        <div id="loading-state" class="bg-white rounded-lg border border-gray-200 p-12 text-center"> <!-- Loading container with ID, white background, rounded corners, border, large padding, centered text -->
+            <svg class="animate-spin h-8 w-8 text-green-600 inline-block" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"> <!-- Spinning loader SVG icon, green color, medium size, inline-block display -->
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle> <!-- Outer circle of spinner with low opacity -->
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path> <!-- Inner arc of spinner with higher opacity -->
+            </svg> <!-- Ends SVG spinner -->
+            <p class="text-gray-600 mt-3">Loading product detail...</p> <!-- Loading text message, gray color, top margin -->
+        </div> <!-- Ends loading state container -->
 
-        <!-- Error State -->
-        <div id="error-state" class="bg-white rounded-lg border border-gray-200 p-12 text-center hidden">
-            <div class="w-16 h-16 mx-auto mb-4">
-                <div class="text-red-500 text-5xl">⚠️</div>
-            </div>
-            <h3 class="text-lg font-medium text-gray-900 mb-2">Failed to load product</h3>
-            <p class="text-gray-500">Please try again later.</p>
-        </div>
+        <!-- Error State --> <!-- HTML comment indicating error state section -->
+        <div id="error-state" class="bg-white rounded-lg border border-gray-200 p-12 text-center hidden"> <!-- Error container with ID, white background, rounded corners, border, large padding, centered text, hidden by default -->
+            <div class="w-16 h-16 mx-auto mb-4"> <!-- Container for error icon, fixed dimensions, centered, bottom margin -->
+                <div class="text-red-500 text-5xl">⚠️</div> <!-- Warning emoji with red color, extra large text -->
+            </div> <!-- Ends icon container -->
+            <h3 class="text-lg font-medium text-gray-900 mb-2">Failed to load product</h3> <!-- Error heading with large text, medium weight, dark gray color, bottom margin -->
+            <p class="text-gray-500">Please try again later.</p> <!-- Error message text in gray color -->
+        </div> <!-- Ends error state container -->
         
-        <!-- Article -->
-        <article id="article-content" class="bg-white rounded-lg border border-gray-200 overflow-hidden">
-            <!-- Header -->
-            <div class="p-6 sm:p-8">
-                <div id="badges-container" class="flex flex-wrap items-center gap-2 mb-4">
-                    <span class="inline-flex items-center px-3 py-1 rounded-md text-xs font-medium bg-blue-600 text-white">
-                        {{ product.get_category_display }}
-                    </span>
-                    {% if product.is_featured %}
-                        <span class="inline-flex items-center px-3 py-1 rounded-md text-xs font-medium bg-yellow-100 text-yellow-800">
-                            Featured
-                        </span>
-                    {% endif %}
-                </div>
+        <!-- Article --> <!-- HTML comment indicating product article section -->
+        <article id="article-content" class="bg-white rounded-lg border border-gray-200 overflow-hidden"> <!-- Product article container with ID, white background, rounded corners, border, overflow hidden -->
+            <!-- Header --> <!-- HTML comment indicating article header section -->
+            <div class="p-6 sm:p-8"> <!-- Container with responsive padding -->
+                <div id="badges-container" class="flex flex-wrap items-center gap-2 mb-4"> <!-- Container for badges with ID, flex layout with wrapping, centered items, gap, bottom margin -->
+                    <span class="inline-flex items-center px-3 py-1 rounded-md text-xs font-medium bg-blue-600 text-white"> <!-- Category badge with inline-flex layout, centered items, padding, rounded corners, extra small text, medium weight, blue background, white text -->
+                        {{ product.get_category_display }} <!-- Displays human-readable category name using Django model method -->
+                    </span> <!-- Ends category badge -->
+                    {% if product.is_featured %} <!-- Django template conditional check if product is featured -->
+                        <span class="inline-flex items-center px-3 py-1 rounded-md text-xs font-medium bg-yellow-100 text-yellow-800"> <!-- Featured badge with inline-flex layout, centered items, padding, rounded corners, extra small text, medium weight, yellow background, dark yellow text -->
+                            Featured <!-- Featured badge text -->
+                        </span> <!-- Ends featured badge -->
+                    {% endif %} <!-- Ends Django if block -->
+                </div> <!-- Ends badges container -->
                 
-                <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 leading-tight mb-4">
-                    {{ product.name }}
-                </h1>
-                <div class="text-2xl sm:text-3xl font-semibold text-gray-900 mb-4">
-                    Rp {{ product.price|intcomma }}
-                </div>
-            </div>
+                <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 leading-tight mb-4"> <!-- Product name heading with responsive text size (extra extra large on mobile, extra extra extra large on small screens), bold weight, dark gray color, tight line height, bottom margin -->
+                    {{ product.name }} <!-- Displays product name from product object -->
+                </h1> <!-- Ends product name heading -->
+                <div class="text-2xl sm:text-3xl font-semibold text-gray-900 mb-4"> <!-- Price container with responsive text size (extra large on mobile, extra extra large on small screens), semibold weight, dark gray color, bottom margin -->
+                    Rp {{ product.price|intcomma }} <!-- Displays product price with currency prefix and thousand separators using Django intcomma filter -->
+                </div> <!-- Ends price container -->
+            </div> <!-- Ends header container -->
 
-            <!-- Featured Image -->
-            {% if product.thumbnail %}
-                <div class="px-6 sm:px-8">
-                    <img src="{{ product.thumbnail }}" 
-                         alt="{{ product.name }}" 
-                         class="w-full h-64 sm:h-80 lg:h-96 object-cover rounded-lg">
-                </div>
-            {% endif %}
+            <!-- Featured Image --> <!-- HTML comment indicating featured image section -->
+            {% if product.thumbnail %} <!-- Django template conditional check if product has thumbnail image -->
+                <div class="px-6 sm:px-8"> <!-- Container with responsive horizontal padding -->
+                    <img src="{{ product.thumbnail }}"  <!-- Product thumbnail image source from product object -->
+                         alt="{{ product.name }}"  <!-- Alt text using product name for accessibility -->
+                         class="w-full h-64 sm:h-80 lg:h-96 object-cover rounded-lg"> <!-- Full width, responsive height (medium on mobile, large on small screens, extra large on large screens), object-cover to maintain aspect ratio, rounded corners -->
+                </div> <!-- Ends image container -->
+            {% endif %} <!-- Ends Django if block -->
 
-            <!-- Content -->
-            <div class="p-6 sm:p-8">
-                <div class="prose prose-lg max-w-none">
-                    <div class="text-gray-700 leading-relaxed whitespace-pre-line text-base sm:text-lg">
-                        {{ product.description }}
-                    </div>
-                </div>
-            </div>
+            <!-- Content --> <!-- HTML comment indicating content section -->
+            <div class="p-6 sm:p-8"> <!-- Container with responsive padding -->
+                <div class="prose prose-lg max-w-none"> <!-- Prose container with large prose styling, no max width constraint -->
+                    <div class="text-gray-700 leading-relaxed whitespace-pre-line text-base sm:text-lg"> <!-- Description container with gray color, relaxed line height, preserves line breaks, responsive text size (base on mobile, large on small screens) -->
+                        {{ product.description }} <!-- Displays full product description from product object -->
+                    </div> <!-- Ends description container -->
+                </div> <!-- Ends prose container -->
+            </div> <!-- Ends content container -->
 
-            <!-- Author Info -->
-            <div class="border-t border-gray-200 p-6 sm:p-8 bg-gray-50">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <div class="font-medium text-gray-900">
-                            {% if product.user %}
-                                <p>Author: {{ product.user.username }}</p>
-                            {% else %}
-                                <p>Author: Anonymous</p>
-                            {% endif %}
-                        </div>
-                        <p class="text-sm text-gray-500">Author</p>
-                    </div>
-                </div>
-            </div>
-        </article>
-    </div>
-</div>
+            <!-- Author Info --> <!-- HTML comment indicating author information section -->
+            <div class="border-t border-gray-200 p-6 sm:p-8 bg-gray-50"> <!-- Author info container with top border, responsive padding, light gray background -->
+                <div class="flex items-center justify-between"> <!-- Container with flex layout, centered items, space between -->
+                    <div> <!-- Container for author details -->
+                        <div class="font-medium text-gray-900"> <!-- Author name container with medium weight, dark gray color -->
+                            {% if product.user %} <!-- Django template conditional check if product has user/author -->
+                                <p>Author: {{ product.user.username }}</p> <!-- Displays author username with label -->
+                            {% else %} <!-- Django template else block for products without author -->
+                                <p>Author: Anonymous</p> <!-- Displays "Anonymous" as author -->
+                            {% endif %} <!-- Ends Django if-else block -->
+                        </div> <!-- Ends author name container -->
+                        <p class="text-sm text-gray-500">Author</p> <!-- Author label with small text, gray color -->
+                    </div> <!-- Ends author details container -->
+                </div> <!-- Ends flex container -->
+            </div> <!-- Ends author info container -->
+        </article> <!-- Ends product article container -->
+    </div> <!-- Ends max-width container -->
+</div> <!-- Ends full-width container -->
 
-<script>
-// Remove loading and error states when the page loads since we have server-side rendering
-document.addEventListener('DOMContentLoaded', function() {
-    const loadingState = document.getElementById('loading-state');
-    const errorState = document.getElementById('error-state');
+<script> <!-- Starts JavaScript code block -->
+// Remove loading and error states when the page loads since we have server-side rendering <!-- JavaScript comment explaining loading/error state removal -->
+document.addEventListener('DOMContentLoaded', function() { // Waits for DOM to be fully loaded before executing code
+    const loadingState = document.getElementById('loading-state'); // Gets reference to loading state element
+    const errorState = document.getElementById('error-state'); // Gets reference to error state element
     
-    if (loadingState) loadingState.remove();
-    if (errorState) errorState.remove();
-});
-</script>
-{% endblock content %}
+    if (loadingState) loadingState.remove(); // Removes loading state element if it exists
+    if (errorState) errorState.remove(); // Removes error state element if it exists
+}); // Ends DOMContentLoaded event listener
+</script> <!-- Ends JavaScript code block -->
+{% endblock content %} <!-- Ends the content block -->

@@ -1,43 +1,43 @@
-{% load static %}
-<div
-  id="toast"
-  role="status"
-  aria-live="polite"
-  class="fixed bottom-6 right-6 max-w-sm w-[90vw] sm:w-96
-         bg-white/95 backdrop-blur border border-gray-200
-         shadow-lg rounded-lg p-4 pl-5 pr-12
-         flex items-start gap-3
-         translate-y-10 opacity-0 pointer-events-none
-         transition-all duration-300 z-50"
-  data-type="info"
->
-  <!-- Icon -->
-  <span id="toast-icon" class="mt-0.5 text-xl">ℹ️</span>
+{% load static %} <!-- Loads Django static files template tag library for static file references -->
+<div <!-- Toast notification container div starts -->
+  id="toast" <!-- Unique ID for toast element for JavaScript targeting -->
+  role="status" <!-- ARIA role attribute indicating this element conveys status information -->
+  aria-live="polite" <!-- ARIA live region attribute for screen readers (polite priority) -->
+  class="fixed bottom-6 right-6 max-w-sm w-[90vw] sm:w-96 <!-- Fixed positioning at bottom-right, max width constraints, responsive width (90% viewport on mobile, 384px on small screens and up) -->
+         bg-white/95 backdrop-blur border border-gray-200 <!-- Semi-transparent white background (95% opacity), backdrop blur effect, gray border -->
+         shadow-lg rounded-lg p-4 pl-5 pr-12 <!-- Large shadow, rounded corners, padding (left padding 5, right padding 12 for close button space) -->
+         flex items-start gap-3 <!-- Flex layout with items aligned to start, gap between items -->
+         translate-y-10 opacity-0 pointer-events-none <!-- Initially hidden state: translated down 10 units, fully transparent, no pointer events -->
+         transition-all duration-300 z-50" <!-- Smooth transitions for all properties over 300ms, high z-index for overlay -->
+  data-type="info" <!-- Data attribute indicating default toast type -->
+> <!-- Ends toast container div opening tag -->
+  <!-- Icon --> <!-- HTML comment indicating icon section -->
+  <span id="toast-icon" class="mt-0.5 text-xl">ℹ️</span> <!-- Toast icon element with ID, small top margin, extra large text size, default info emoji -->
 
-  <!-- Text -->
-  <div class="min-w-0">
-    <h3 id="toast-title" class="font-semibold text-gray-900 truncate">
-      Sample Title
-    </h3>
-    <p id="toast-message" class="text-sm text-gray-700 mt-0.5 line-clamp-3">
-      Sample message goes here and wraps nicely across lines.
-    </p>
+  <!-- Text --> <!-- HTML comment indicating text content section -->
+  <div class="min-w-0"> <!-- Container with minimum width of 0 to allow text truncation -->
+    <h3 id="toast-title" class="font-semibold text-gray-900 truncate"> <!-- Toast title heading with ID, semibold weight, dark gray color, text truncation -->
+      Sample Title <!-- Default placeholder title text -->
+    </h3> <!-- Ends toast title heading -->
+    <p id="toast-message" class="text-sm text-gray-700 mt-0.5 line-clamp-3"> <!-- Toast message paragraph with ID, small text, gray color, small top margin, maximum 3 lines with ellipsis -->
+      Sample message goes here and wraps nicely across lines. <!-- Default placeholder message text -->
+    </p> <!-- Ends toast message paragraph -->
 
-    <!-- Progress (optional; toggle width via JS) -->
-    <div class="mt-3 h-1 w-full bg-gray-100 rounded overflow-hidden">
-      <div id="toast-progress" class="h-full w-0 bg-blue-500 transition-[width] duration-300"></div>
-    </div>
-  </div>
+    <!-- Progress (optional; toggle width via JS) --> <!-- HTML comment indicating progress bar section -->
+    <div class="mt-3 h-1 w-full bg-gray-100 rounded overflow-hidden"> <!-- Progress bar container with top margin, fixed height (1 unit), full width, light gray background, rounded corners, hidden overflow -->
+      <div id="toast-progress" class="h-full w-0 bg-blue-500 transition-[width] duration-300"></div> <!-- Progress bar fill element with ID, full height, zero width initially, blue background, smooth width transition -->
+    </div> <!-- Ends progress bar container -->
+  </div> <!-- Ends text container -->
 
-  <!-- Close button -->
-  <button
-    id="toast-close"
-    class="absolute top-2.5 right-2.5 rounded hover:bg-gray-100 p-1 text-gray-500"
-    aria-label="Close"
-    type="button"
-  >
-    ✕
-  </button>
-</div>
+  <!-- Close button --> <!-- HTML comment indicating close button section -->
+  <button <!-- Close button element starts -->
+    id="toast-close" <!-- Unique ID for close button element -->
+    class="absolute top-2.5 right-2.5 rounded hover:bg-gray-100 p-1 text-gray-500" <!-- Absolute positioning at top-right, rounded corners, hover background effect, padding, gray text color -->
+    aria-label="Close" <!-- ARIA label for accessibility (screen reader text) -->
+    type="button" <!-- Button type attribute -->
+  > <!-- Ends close button opening tag -->
+    ✕ <!-- Close button text (multiplication sign/X symbol) -->
+  </button> <!-- Ends close button element -->
+</div> <!-- Ends toast notification container div -->
 
-<script src="{% static 'js/toast.js' %}"></script>
+<script src="{% static 'js/toast.js' %}"></script> <!-- Loads toast.js JavaScript file using Django static file URL -->

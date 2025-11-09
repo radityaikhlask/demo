@@ -1,202 +1,202 @@
-<nav class="fixed top-0 left-0 w-full bg-white border-b border-gray-200 shadow-sm z-50">
-  <div class="max-w-7xl mx-auto px-6 lg:px-8">
-    <div class="flex items-center justify-between h-16">
-      <!-- Brand -->
-      <div class="flex items-center">
-        <h1 class="text-xl font-semibold text-gray-900">
-          <span class="text-blue-600">Chelsea</span> Football Shop
-        </h1>
-      </div>
+<nav class="fixed top-0 left-0 w-full bg-white border-b border-gray-200 shadow-sm z-50"> <!-- Fixed navigation bar at top of page, white background, bottom border, shadow, high z-index -->
+  <div class="max-w-7xl mx-auto px-6 lg:px-8"> <!-- Container with max width, centered, horizontal padding -->
+    <div class="flex items-center justify-between h-16"> <!-- Flex container with centered items, space between, fixed height -->
+      <!-- Brand --> <!-- HTML comment indicating brand section -->
+      <div class="flex items-center"> <!-- Flex container for brand/logo area with centered items -->
+        <h1 class="text-xl font-semibold text-gray-900"> <!-- Brand heading with extra large text, semibold weight, dark gray color -->
+          <span class="text-blue-600">Chelsea</span> Football Shop <!-- Blue colored "Chelsea" text followed by "Football Shop" -->
+        </h1> <!-- Ends brand heading -->
+      </div> <!-- Ends brand container -->
 
-      <!-- Desktop Navigation -->
-      <div class="hidden md:flex items-center space-x-8">
-        <a href="{% url 'main:show_main' %}"
-           class="text-gray-600 hover:text-gray-900 font-medium transition-colors">
-          Home
-        </a>
+      <!-- Desktop Navigation --> <!-- HTML comment indicating desktop navigation section -->
+      <div class="hidden md:flex items-center space-x-8"> <!-- Navigation links container, hidden on mobile, visible on medium screens and up, flex layout with horizontal spacing -->
+        <a href="{% url 'main:show_main' %}" <!-- Link to main/home page using Django URL template tag -->
+           class="text-gray-600 hover:text-gray-900 font-medium transition-colors"> <!-- Gray text color, darker on hover, medium font weight, color transition effect -->
+          Home <!-- Link text label -->
+        </a> <!-- Ends home link -->
 
-        <!-- Categories dropdown -->
-        <div class="relative group">
-          <button class="text-gray-600 hover:text-gray-900 font-medium transition-colors inline-flex items-center">
-            Categories
-            <svg class="ml-1 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7"/>
-            </svg>
-          </button>
+        <!-- Categories dropdown --> <!-- HTML comment indicating categories dropdown menu -->
+        <div class="relative group"> <!-- Container for dropdown, positioned relative, with group class for hover effects -->
+          <button class="text-gray-600 hover:text-gray-900 font-medium transition-colors inline-flex items-center"> <!-- Dropdown button with gray text, hover effect, medium weight, inline-flex with centered items -->
+            Categories <!-- Button text label -->
+            <svg class="ml-1 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"> <!-- Dropdown arrow icon SVG with left margin, small size, no fill, stroke color -->
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7"/> <!-- SVG path for downward arrow icon -->
+            </svg> <!-- Ends SVG icon -->
+          </button> <!-- Ends dropdown button -->
 
-          <!-- Dropdown -->
-          <div class="absolute left-0 mt-2 w-56 bg-white border border-gray-200 rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition">
-            <div class="py-2">
-              <a href="#" data-category="" class="category-link block px-4 py-2 text-sm hover:bg-gray-50 text-gray-700">
-                All Products
-              </a>
-              {% for key, label in CATEGORY_CHOICES %}
-                <a href="#" data-category="{{ key }}" class="category-link block px-4 py-2 text-sm hover:bg-gray-50 text-gray-700">
-                  {{ label }}
-                </a>
-              {% endfor %}
-            </div>
-          </div>
-        </div>
+          <!-- Dropdown --> <!-- HTML comment indicating dropdown menu content -->
+          <div class="absolute left-0 mt-2 w-56 bg-white border border-gray-200 rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition"> <!-- Dropdown menu container, absolutely positioned, initially invisible, becomes visible on group hover, with shadow and transition -->
+            <div class="py-2"> <!-- Container with vertical padding -->
+              <a href="#" data-category="" class="category-link block px-4 py-2 text-sm hover:bg-gray-50 text-gray-700"> <!-- Link for "All Products" category, block display, padding, small text, hover effect, gray text -->
+                All Products <!-- Link text label -->
+              </a> <!-- Ends "All Products" link -->
+              {% for key, label in CATEGORY_CHOICES %} <!-- Django template for loop iterating over category choices -->
+                <a href="#" data-category="{{ key }}" class="category-link block px-4 py-2 text-sm hover:bg-gray-50 text-gray-700"> <!-- Link for each category with data attribute, block display, padding, small text, hover effect, gray text -->
+                  {{ label }} <!-- Displays category label text -->
+                </a> <!-- Ends category link -->
+              {% endfor %} <!-- Ends Django for loop -->
+            </div> <!-- Ends dropdown menu container -->
+          </div> <!-- Ends dropdown menu -->
+        </div> <!-- Ends categories dropdown container -->
 
-        <a href="{% url 'main:create_product' %}" class="text-gray-600 hover:text-gray-900 font-medium transition-colors">
-          Create Product
-        </a>
-      </div>
+        <a href="{% url 'main:create_product' %}" class="text-gray-600 hover:text-gray-900 font-medium transition-colors"> <!-- Link to create product page using Django URL template tag, gray text, hover effect, medium weight, color transition -->
+          Create Product <!-- Link text label -->
+        </a> <!-- Ends create product link -->
+      </div> <!-- Ends desktop navigation container -->
 
-      <!-- Desktop User Section -->
-      <div class="hidden md:flex items-center space-x-6">
-        {% if user.is_authenticated %}
-          <div class="text-right">
-            <div class="text-sm font-medium text-gray-900">{{ name|default:user.username }}</div>
-            <div class="text-xs text-gray-500">{{ npm|default:"Student" }} - {{ class|default:"Class" }}</div>
-          </div>
-          <a href="{% url 'main:logout' %}" class="text-red-600 hover:text-red-700 font-medium transition-colors">
-            Logout
-          </a>
-        {% else %}
-          <a href="{% url 'main:login' %}" class="text-gray-600 hover:text-gray-900 font-medium transition-colors">
-            Login
-          </a>
-          <a href="{% url 'main:register' %}" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded font-medium transition-colors">
-            Register
-          </a>
-        {% endif %}
-      </div>
+      <!-- Desktop User Section --> <!-- HTML comment indicating desktop user section -->
+      <div class="hidden md:flex items-center space-x-6"> <!-- User section container, hidden on mobile, visible on medium screens and up, flex layout with horizontal spacing -->
+        {% if user.is_authenticated %} <!-- Django template conditional check if user is logged in -->
+          <div class="text-right"> <!-- Container with right-aligned text -->
+            <div class="text-sm font-medium text-gray-900">{{ name|default:user.username }}</div> <!-- Displays user name or username, small text, medium weight, dark gray color -->
+            <div class="text-xs text-gray-500">{{ npm|default:"Student" }} - {{ class|default:"Class" }}</div> <!-- Displays NPM and class information, extra small text, gray color -->
+          </div> <!-- Ends text container -->
+          <a href="{% url 'main:logout' %}" class="text-red-600 hover:text-red-700 font-medium transition-colors"> <!-- Link to logout page using Django URL template tag, red text, hover effect, medium weight, color transition -->
+            Logout <!-- Link text label -->
+          </a> <!-- Ends logout link -->
+        {% else %} <!-- Django template else block for unauthenticated users -->
+          <a href="{% url 'main:login' %}" class="text-gray-600 hover:text-gray-900 font-medium transition-colors"> <!-- Link to login page using Django URL template tag, gray text, hover effect, medium weight, color transition -->
+            Login <!-- Link text label -->
+          </a> <!-- Ends login link -->
+          <a href="{% url 'main:register' %}" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded font-medium transition-colors"> <!-- Link to register page using Django URL template tag, blue background, white text, padding, rounded corners, hover effect, medium weight, color transition -->
+            Register <!-- Link text label -->
+          </a> <!-- Ends register link -->
+        {% endif %} <!-- Ends Django if-else block -->
+      </div> <!-- Ends desktop user section container -->
 
-      <!-- Mobile Menu Button -->
-      <div class="md:hidden flex items-center">
-        <button class="mobile-menu-button p-2 text-gray-600 hover:text-gray-900 transition-colors" aria-label="Open menu">
-          <div class="w-6 h-6 flex flex-col justify-center items-center">
-            <span class="bg-current block transition-all duration-300 ease-out h-0.5 w-6 rounded-sm"></span>
-            <span class="bg-current block transition-all duration-300 ease-out h-0.5 w-6 rounded-sm my-0.5"></span>
-            <span class="bg-current block transition-all duration-300 ease-out h-0.5 w-6 rounded-sm"></span>
-          </div>
-        </button>
-      </div>
-    </div>
-  </div>
+      <!-- Mobile Menu Button --> <!-- HTML comment indicating mobile menu toggle button -->
+      <div class="md:hidden flex items-center"> <!-- Container for mobile menu button, visible only on mobile (hidden on medium screens and up), flex layout with centered items -->
+        <button class="mobile-menu-button p-2 text-gray-600 hover:text-gray-900 transition-colors" aria-label="Open menu"> <!-- Mobile menu toggle button with padding, gray text, hover effect, color transition, accessibility label -->
+          <div class="w-6 h-6 flex flex-col justify-center items-center"> <!-- Container for hamburger icon, fixed dimensions, flex column layout, centered content -->
+            <span class="bg-current block transition-all duration-300 ease-out h-0.5 w-6 rounded-sm"></span> <!-- First line of hamburger icon, uses current text color, block display, transition effects, fixed dimensions, rounded -->
+            <span class="bg-current block transition-all duration-300 ease-out h-0.5 w-6 rounded-sm my-0.5"></span> <!-- Second line of hamburger icon, uses current text color, block display, transition effects, fixed dimensions, rounded, vertical margin -->
+            <span class="bg-current block transition-all duration-300 ease-out h-0.5 w-6 rounded-sm"></span> <!-- Third line of hamburger icon, uses current text color, block display, transition effects, fixed dimensions, rounded -->
+          </div> <!-- Ends hamburger icon container -->
+        </button> <!-- Ends mobile menu button -->
+      </div> <!-- Ends mobile menu button container -->
+    </div> <!-- Ends main flex container -->
+  </div> <!-- Ends max-width container -->
 
-  <!-- Mobile Menu -->
-  <div class="mobile-menu hidden md:hidden bg-white border-t border-gray-200">
-    <div class="px-6 py-4 space-y-4">
-      <!-- Mobile Navigation Links -->
-      <div class="space-y-1">
-        <a href="{% url 'main:show_main' %}"
-           class="block text-gray-600 hover:text-gray-900 font-medium py-3 transition-colors">
-          Home
-        </a>
-        <a href="{% url 'main:create_product' %}" class="block text-gray-600 hover:text-gray-900 font-medium py-3 transition-colors">
-          Create Product
-        </a>
-      </div>
+  <!-- Mobile Menu --> <!-- HTML comment indicating mobile menu section -->
+  <div class="mobile-menu hidden md:hidden bg-white border-t border-gray-200"> <!-- Mobile menu container, hidden by default and on medium screens and up, white background, top border -->
+    <div class="px-6 py-4 space-y-4"> <!-- Container with padding and vertical spacing between children -->
+      <!-- Mobile Navigation Links --> <!-- HTML comment indicating mobile navigation links -->
+      <div class="space-y-1"> <!-- Container with small vertical spacing between children -->
+        <a href="{% url 'main:show_main' %}" <!-- Link to main/home page using Django URL template tag -->
+           class="block text-gray-600 hover:text-gray-900 font-medium py-3 transition-colors"> <!-- Block display, gray text, hover effect, medium weight, vertical padding, color transition -->
+          Home <!-- Link text label -->
+        </a> <!-- Ends home link -->
+        <a href="{% url 'main:create_product' %}" class="block text-gray-600 hover:text-gray-900 font-medium py-3 transition-colors"> <!-- Link to create product page using Django URL template tag, block display, gray text, hover effect, medium weight, vertical padding, color transition -->
+          Create Product <!-- Link text label -->
+        </a> <!-- Ends create product link -->
+      </div> <!-- Ends mobile navigation links container -->
 
-      <!-- Mobile Categories -->
-      <div class="border-t border-gray-200 pt-4">
-        <div class="text-xs uppercase tracking-wide text-gray-500 mb-1">Categories</div>
-        <a href="#" data-category="" class="category-link block text-gray-600 hover:text-gray-900 font-medium py-2 transition-colors">
-          All Products
-        </a>
-        {% for key, label in CATEGORY_CHOICES %}
-          <a href="#" data-category="{{ key }}" class="category-link block text-gray-600 hover:text-gray-900 font-medium py-2 transition-colors">
-            {{ label }}
-          </a>
-        {% endfor %}
-      </div>
+      <!-- Mobile Categories --> <!-- HTML comment indicating mobile categories section -->
+      <div class="border-t border-gray-200 pt-4"> <!-- Container with top border, top padding -->
+        <div class="text-xs uppercase tracking-wide text-gray-500 mb-1">Categories</div> <!-- Category section heading, extra small text, uppercase, wide letter spacing, gray color, bottom margin -->
+        <a href="#" data-category="" class="category-link block text-gray-600 hover:text-gray-900 font-medium py-2 transition-colors"> <!-- Link for "All Products" category, block display, gray text, hover effect, medium weight, vertical padding, color transition -->
+          All Products <!-- Link text label -->
+        </a> <!-- Ends "All Products" link -->
+        {% for key, label in CATEGORY_CHOICES %} <!-- Django template for loop iterating over category choices -->
+          <a href="#" data-category="{{ key }}" class="category-link block text-gray-600 hover:text-gray-900 font-medium py-2 transition-colors"> <!-- Link for each category with data attribute, block display, gray text, hover effect, medium weight, vertical padding, color transition -->
+            {{ label }} <!-- Displays category label text -->
+          </a> <!-- Ends category link -->
+        {% endfor %} <!-- Ends Django for loop -->
+      </div> <!-- Ends mobile categories container -->
 
-      <!-- Mobile User Section -->
-      <div class="border-t border-gray-200 pt-4">
-        {% if user.is_authenticated %}
-          <div class="mb-4">
-            <div class="font-medium text-gray-900">{{ name|default:user.username }}</div>
-            <div class="text-sm text-gray-500">{{ npm|default:"Student" }} - {{ class|default:"Class" }}</div>
-          </div>
-          <a href="#" id="logout-link" class="text-red-600 hover:text-red-700 font-medium transition-colors">Logout</a>
+      <!-- Mobile User Section --> <!-- HTML comment indicating mobile user section -->
+      <div class="border-t border-gray-200 pt-4"> <!-- Container with top border, top padding -->
+        {% if user.is_authenticated %} <!-- Django template conditional check if user is logged in -->
+          <div class="mb-4"> <!-- Container with bottom margin -->
+            <div class="font-medium text-gray-900">{{ name|default:user.username }}</div> <!-- Displays user name or username, medium weight, dark gray color -->
+            <div class="text-sm text-gray-500">{{ npm|default:"Student" }} - {{ class|default:"Class" }}</div> <!-- Displays NPM and class information, small text, gray color -->
+          </div> <!-- Ends text container -->
+          <a href="#" id="logout-link" class="text-red-600 hover:text-red-700 font-medium transition-colors">Logout</a> <!-- Link for logout with ID for JavaScript, red text, hover effect, medium weight, color transition -->
 
-          <form id="logout-form" action="{% url 'main:logout' %}" method="post" class="hidden">
-            {% csrf_token %}
-          </form>
-        {% else %}
-          <div class="space-y-3">
-            <a href="{% url 'main:login' %}" class="block text-gray-600 hover:text-gray-900 font-medium py-3 transition-colors">
-              Login
-            </a>
-            <a href="{% url 'main:register' %}" class="block bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-4 rounded text-center transition-colors">
-              Register
-            </a>
-          </div>
-        {% endif %}
-      </div>
-    </div>
-  </div>
+          <form id="logout-form" action="{% url 'main:logout' %}" method="post" class="hidden"> <!-- Hidden logout form with ID, POST method, Django URL action -->
+            {% csrf_token %} <!-- Django CSRF token for security against cross-site request forgery attacks -->
+          </form> <!-- Ends logout form -->
+        {% else %} <!-- Django template else block for unauthenticated users -->
+          <div class="space-y-3"> <!-- Container with vertical spacing between children -->
+            <a href="{% url 'main:login' %}" class="block text-gray-600 hover:text-gray-900 font-medium py-3 transition-colors"> <!-- Link to login page using Django URL template tag, block display, gray text, hover effect, medium weight, vertical padding, color transition -->
+              Login <!-- Link text label -->
+            </a> <!-- Ends login link -->
+            <a href="{% url 'main:register' %}" class="block bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-4 rounded text-center transition-colors"> <!-- Link to register page using Django URL template tag, block display, blue background, white text, medium weight, vertical padding, horizontal padding, rounded corners, centered text, color transition -->
+              Register <!-- Link text label -->
+            </a> <!-- Ends register link -->
+          </div> <!-- Ends container -->
+        {% endif %} <!-- Ends Django if-else block -->
+      </div> <!-- Ends mobile user section container -->
+    </div> <!-- Ends mobile menu container -->
+  </div> <!-- Ends mobile menu -->
 
-  <script>
-    // Mobile menu toggle
-    const btn = document.querySelector("button.mobile-menu-button");
-    const menu = document.querySelector(".mobile-menu");
-    if (btn && menu) {
-      btn.addEventListener("click", () => {
-        menu.classList.toggle("hidden");
-      });
-    }
+  <script> <!-- Starts JavaScript code block -->
+    // Mobile menu toggle <!-- JavaScript comment explaining mobile menu toggle functionality -->
+    const btn = document.querySelector("button.mobile-menu-button"); // Selects mobile menu button element
+    const menu = document.querySelector(".mobile-menu"); // Selects mobile menu element
+    if (btn && menu) { // Checks if both button and menu elements exist
+      btn.addEventListener("click", () => { // Adds click event listener to button
+        menu.classList.toggle("hidden"); // Toggles hidden class on menu to show/hide it
+      }); // Ends event listener function
+    } // Ends if statement
 
-    // Handle category filtering
-    document.addEventListener('DOMContentLoaded', function() {
-      const categoryLinks = document.querySelectorAll('.category-link');
+    // Handle category filtering <!-- JavaScript comment explaining category filtering functionality -->
+    document.addEventListener('DOMContentLoaded', function() { // Waits for DOM to be fully loaded before executing code
+      const categoryLinks = document.querySelectorAll('.category-link'); // Selects all category link elements
       
-      categoryLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-          e.preventDefault();
-          const category = this.dataset.category || '';
+      categoryLinks.forEach(link => { // Iterates over each category link
+        link.addEventListener('click', function(e) { // Adds click event listener to each link
+          e.preventDefault(); // Prevents default link behavior
+          const category = this.dataset.category || ''; // Gets category value from data attribute or empty string
           
-          // Update active states
-          categoryLinks.forEach(l => {
-            l.classList.remove('text-blue-600', 'font-semibold');
-            l.classList.add('text-gray-700');
-          });
-          this.classList.remove('text-gray-700');
-          this.classList.add('text-blue-600', 'font-semibold');
+          // Update active states <!-- JavaScript comment explaining active state update -->
+          categoryLinks.forEach(l => { // Iterates over all category links
+            l.classList.remove('text-blue-600', 'font-semibold'); // Removes active styling classes
+            l.classList.add('text-gray-700'); // Adds default styling classes
+          }); // Ends forEach loop
+          this.classList.remove('text-gray-700'); // Removes default styling from clicked link
+          this.classList.add('text-blue-600', 'font-semibold'); // Adds active styling to clicked link
 
-          // Close mobile menu if open
-          if (menu && !menu.classList.contains('hidden')) {
-            menu.classList.add('hidden');
-          }
+          // Close mobile menu if open <!-- JavaScript comment explaining mobile menu closure -->
+          if (menu && !menu.classList.contains('hidden')) { // Checks if menu exists and is visible
+            menu.classList.add('hidden'); // Hides mobile menu by adding hidden class
+          } // Ends if statement
 
-          // Dispatch custom event for main page to handle
-          const categoryChangeEvent = new CustomEvent('categoryChanged', {
-            detail: { category: category }
-          });
-          document.dispatchEvent(categoryChangeEvent);
+          // Dispatch custom event for main page to handle <!-- JavaScript comment explaining custom event dispatch -->
+          const categoryChangeEvent = new CustomEvent('categoryChanged', { // Creates custom event for category change
+            detail: { category: category } // Includes category value in event detail
+          }); // Ends custom event creation
+          document.dispatchEvent(categoryChangeEvent); // Dispatches custom event to notify other components
 
-          // Update URL without page refresh
-          const url = new URL(window.location);
-          if (category) {
-            url.searchParams.set('category', category);
-          } else {
-            url.searchParams.delete('category');
-          }
-          window.history.pushState({}, '', url);
-        });
-      });
+          // Update URL without page refresh <!-- JavaScript comment explaining URL update -->
+          const url = new URL(window.location); // Creates URL object from current page URL
+          if (category) { // Checks if category is not empty
+            url.searchParams.set('category', category); // Adds category to URL search parameters
+          } else { // Handles empty category case
+            url.searchParams.delete('category'); // Removes category from URL search parameters
+          } // Ends if-else statement
+          window.history.pushState({}, '', url); // Updates browser URL without page reload
+        }); // Ends click event listener function
+      }); // Ends forEach loop
 
-      // Set active category on page load based on URL
-      const urlParams = new URLSearchParams(window.location.search);
-      const activeCategory = urlParams.get('category') || '';
+      // Set active category on page load based on URL <!-- JavaScript comment explaining initial category setting -->
+      const urlParams = new URLSearchParams(window.location.search); // Gets URL search parameters
+      const activeCategory = urlParams.get('category') || ''; // Gets category parameter value or empty string
       
-      categoryLinks.forEach(link => {
-        if (link.dataset.category === activeCategory) {
-          link.classList.add('text-blue-600', 'font-semibold');
-          link.classList.remove('text-gray-700');
-        }
-      });
-    });
+      categoryLinks.forEach(link => { // Iterates over all category links
+        if (link.dataset.category === activeCategory) { // Checks if link's category matches active category
+          link.classList.add('text-blue-600', 'font-semibold'); // Adds active styling classes
+          link.classList.remove('text-gray-700'); // Removes default styling classes
+        } // Ends if statement
+      }); // Ends forEach loop
+    }); // Ends DOMContentLoaded event listener
   
-    document.getElementById('logout-link').addEventListener('click', function (e) {
-      e.preventDefault();
-      showToast("Logged out", "See you next time!", "success", 1200);
-      setTimeout(() => {
-        document.getElementById('logout-form').submit();
-      }, 900);
-    });
-  </script>
-</nav>
+    document.getElementById('logout-link').addEventListener('click', function (e) { // Adds click event listener to logout link
+      e.preventDefault(); // Prevents default link behavior
+      showToast("Logged out", "See you next time!", "success", 1200); // Displays success toast notification
+      setTimeout(() => { // Sets timeout to delay form submission
+        document.getElementById('logout-form').submit(); // Submits logout form
+      }, 900); // Timeout duration in milliseconds
+    }); // Ends event listener function
+  </script> <!-- Ends JavaScript code block -->
+</nav> <!-- Ends navigation bar -->

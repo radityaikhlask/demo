@@ -1,55 +1,55 @@
-{% extends 'base.html' %}
-{% block meta %}
-<title>Create Product - Chelsea Football Shop</title>
-{% endblock meta %}
+{% extends 'base.html' %} <!-- Extends the base template to inherit common layout and structure -->
+{% block meta %} <!-- Starts the meta block for page metadata -->
+<title>Create Product - Chelsea Football Shop</title> <!-- Sets the page title for create product page -->
+{% endblock meta %} <!-- Ends the meta block -->
 
-{% block content %}
-<div class="bg-gray-50 w-full min-h-screen">
-  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+{% block content %} <!-- Starts the content block for main page content -->
+<div class="bg-gray-50 w-full min-h-screen"> <!-- Full-width container with gray background, minimum full screen height -->
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8"> <!-- Container with max width, centered, responsive horizontal padding, vertical padding -->
     
-    <!-- Back Navigation -->
-    <div class="mb-6">
-      <a href="{% url 'main:show_main' %}" class="text-gray-600 hover:text-gray-900 font-medium transition-colors">
-        ← Back to Product
-      </a>
-    </div>
+    <!-- Back Navigation --> <!-- HTML comment indicating back navigation section -->
+    <div class="mb-6"> <!-- Container with bottom margin -->
+      <a href="{% url 'main:show_main' %}" class="text-gray-600 hover:text-gray-900 font-medium transition-colors"> <!-- Link to main page using Django URL template tag, gray text, hover effect, medium weight, color transition -->
+        ← Back to Product <!-- Link text with left arrow -->
+      </a> <!-- Ends back link -->
+    </div> <!-- Ends back navigation container -->
     
-    <!-- Form -->
-    <div class="bg-white rounded-lg border border-gray-200 p-6 sm:p-8 form-style">
-      <div class="mb-8">
-        <h1 class="text-2xl font-bold text-gray-900 mb-2">Create New Product</h1>
-        <p class="text-gray-600">Create your Chelsea Product</p>
-      </div>
+    <!-- Form --> <!-- HTML comment indicating form section -->
+    <div class="bg-white rounded-lg border border-gray-200 p-6 sm:p-8 form-style"> <!-- White card container with rounded corners, border, responsive padding, form styling class -->
+      <div class="mb-8"> <!-- Container with bottom margin -->
+        <h1 class="text-2xl font-bold text-gray-900 mb-2">Create New Product</h1> <!-- Main heading with extra large text, bold weight, dark gray color, bottom margin -->
+        <p class="text-gray-600">Create your Chelsea Product</p> <!-- Subtitle text in gray color -->
+      </div> <!-- Ends heading container -->
       
-      <form method="POST" class="space-y-6">
-        {% csrf_token %}
-        {% for field in form %}
-          <div>
-            <label for="{{ field.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2">
-              {{ field.label }}
-            </label>
-            <div class="w-full">
-              {{ field }}
-            </div>
-            {% if field.help_text %}
-              <p class="mt-1 text-sm text-gray-500">{{ field.help_text }}</p>
-            {% endif %}
-            {% for error in field.errors %}
-              <p class="mt-1 text-sm text-red-600">{{ error }}</p>
-            {% endfor %}
-          </div>
-        {% endfor %}
+      <form method="POST" class="space-y-6"> <!-- Form with POST method, vertical spacing between form fields -->
+        {% csrf_token %} <!-- Django CSRF token for security against cross-site request forgery attacks -->
+        {% for field in form %} <!-- Django template for loop iterating over form fields -->
+          <div> <!-- Container div for each form field -->
+            <label for="{{ field.id_for_label }}" class="block text-sm font-medium text-gray-700 mb-2"> <!-- Label for form field using field's ID, block display, small text, medium weight, gray color, bottom margin -->
+              {{ field.label }} <!-- Displays field label from form field -->
+            </label> <!-- Ends label -->
+            <div class="w-full"> <!-- Full-width container for form field -->
+              {{ field }} <!-- Renders form field input -->
+            </div> <!-- Ends field container -->
+            {% if field.help_text %} <!-- Django template conditional check if field has help text -->
+              <p class="mt-1 text-sm text-gray-500">{{ field.help_text }}</p> <!-- Displays field help text with small text, gray color, top margin -->
+            {% endif %} <!-- Ends Django if block -->
+            {% for error in field.errors %} <!-- Django template for loop iterating over field errors -->
+              <p class="mt-1 text-sm text-red-600">{{ error }}</p> <!-- Displays field error message with small text, red color, top margin -->
+            {% endfor %} <!-- Ends Django for loop -->
+          </div> <!-- Ends form field container -->
+        {% endfor %} <!-- Ends Django for loop -->
         
-        <div class="flex flex-col sm:flex-row gap-4 pt-6 border-t border-gray-200">
-          <a href="{% url 'main:show_main' %}" class="order-2 sm:order-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-md font-medium hover:bg-gray-50 transition-colors text-center">
-            Cancel
-          </a>
-          <button type="submit" class="order-1 sm:order-2 flex-1 bg-blue-600 text-white px-6 py-3 rounded-md font-medium hover:bg-blue-700 transition-colors">
-            Publish Product
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-</div>
-{% endblock %}
+        <div class="flex flex-col sm:flex-row gap-4 pt-6 border-t border-gray-200"> <!-- Container for form buttons with flex layout (column on mobile, row on larger screens), gap, top padding, top border -->
+          <a href="{% url 'main:show_main' %}" class="order-2 sm:order-1 px-6 py-3 border border-gray-300 text-gray-700 rounded-md font-medium hover:bg-gray-50 transition-colors text-center"> <!-- Cancel link with order classes (second on mobile, first on larger screens), padding, border, gray text, rounded corners, medium weight, hover effect, color transition, centered text -->
+            Cancel <!-- Cancel button text -->
+          </a> <!-- Ends cancel link -->
+          <button type="submit" class="order-1 sm:order-2 flex-1 bg-blue-600 text-white px-6 py-3 rounded-md font-medium hover:bg-blue-700 transition-colors"> <!-- Submit button with order classes (first on mobile, second on larger screens), flexible growth, blue background, white text, padding, rounded corners, medium weight, hover effect, color transition -->
+            Publish Product <!-- Submit button text -->
+          </button> <!-- Ends submit button -->
+        </div> <!-- Ends form buttons container -->
+      </form> <!-- Ends form -->
+    </div> <!-- Ends white card container -->
+  </div> <!-- Ends max-width container -->
+</div> <!-- Ends full-width container -->
+{% endblock %} <!-- Ends the content block (note: should be {% endblock content %} for clarity) -->

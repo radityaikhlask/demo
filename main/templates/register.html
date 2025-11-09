@@ -1,181 +1,115 @@
-{% extends 'base.html' %}
+{% extends 'base.html' %} <!-- Extends the base template to inherit common layout and structure -->
 
-{% block meta %}
-<t          <input 
-            id="password2" 
-            name="password2" 
-            type="password" 
-            required 
-            class="w-full px-4 py-3 border border-gray-300 rounded focus:outline-none focus:border-blue-500 transition duration-200" 
-            placeholder="Confirm Password">
-        </div>
+{% block meta %} <!-- Starts the meta block for page metadata -->
+<title>Register - Chelsea Football Shop</title> <!-- Sets the page title shown in browser tab -->
+{% endblock meta %} <!-- Ends the meta block -->
 
-        <button 
-          type="submit" 
-          class="w-full bg-blue-600 text-white font-medium py-3 px-4 rounded hover:bg-blue-700 transition duration-200">
-          Create Account
-        </button>
-      </form>
+{% block content %} <!-- Starts the content block for main page content -->
+<div class="form-style"> <!-- Container div with form styling class -->
+  <div class="min-h-screen bg-gray-50 flex items-center justify-center p-8"> <!-- Full-height container with gray background, centered content, and padding -->
+    <div class="max-w-md w-full relative z-10"> <!-- Constrains width to medium size, full width, positioned relative with z-index -->
+      <div class="bg-white border border-gray-200 rounded-lg p-8 shadow-sm"> <!-- White card container with border, rounded corners, padding, and shadow -->
+      <div class="text-center mb-8"> <!-- Centered text container with bottom margin -->
+        <h2 class="text-2xl font-semibold text-gray-900 mb-2">Join Us</h2> <!-- Main heading with large text, semibold weight, dark gray color, and bottom margin -->
+        <p class="text-gray-500">Create your Chelsea Football Shop account</p> <!-- Subtitle text in gray color -->
+      </div> <!-- Ends centered text container -->
 
-      <div class="mt-6 text-center">
-        <p class="text-gray-600">
-          Already have an account? 
-          <a href="{% url 'main:login' %}" class="text-blue-600 hover:text-blue-700 font-medium">Sign in</a>
-        </p>
-      </div>
-    </div>
-  </div>
-</div>
+      <div id="register-error" class="mb-6 hidden"> <!-- Error message container, hidden by default, with bottom margin -->
+        <div class="px-4 py-3 rounded text-sm border bg-red-50 border-red-200 text-red-700" id="register-error-msg"></div> <!-- Error message div with red styling, padding, rounded corners, and red text -->
+      </div> <!-- Ends error message container -->
+      <div id="register-success" class="mb-6 hidden"> <!-- Success message container, hidden by default, with bottom margin -->
+        <div class="px-4 py-3 rounded text-sm border bg-blue-50 border-blue-200 text-blue-700" id="register-success-msg"></div> <!-- Success message div with blue styling, padding, rounded corners, and blue text -->
+      </div> <!-- Ends success message container -->
 
-<script>
-document.getElementById('register-form').addEventListener('submit', function(e) {
-    e.preventDefault();
-    
-    const formData = new FormData(this);
-    fetch("{% url 'main:register_user_ajax' %}", {
-        method: "POST",
-        body: formData,
-        credentials: 'same-origin'
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (data.ok) {
-            // Show success message
-            const successDiv = document.getElementById('register-success');
-            const successMsg = document.getElementById('register-success-msg');
-            successDiv.classList.remove('hidden');
-            successMsg.textContent = 'Account created successfully! Redirecting to login...';
-            
-            // Show success toast
-            showToast('Registration successful!', 'success');
-            
-            // Redirect to login page after a short delay
-            setTimeout(() => {
-                window.location.href = "{% url 'main:login' %}";
-            }, 2000);
-        } else {
-            // Show error message
-            const errorDiv = document.getElementById('register-error');
-            const errorMsg = document.getElementById('register-error-msg');
-            errorDiv.classList.remove('hidden');
-            errorMsg.textContent = Object.values(data.errors).flat().join(' ');
-            showToast('Registration failed. Please check the form.', 'error');
-        }
-    })
-    .catch(error => {
-        console.error('Error:', error);
-        showToast('An error occurred. Please try again.', 'error');
-    });
-});
-</script>Register - Chelsea Football Shop</title>
-{% endblock meta %}
+      <form id="register-form" class="space-y-5"> <!-- Registration form with ID for JavaScript targeting and vertical spacing between children -->
+        {% csrf_token %} <!-- Django CSRF token for security against cross-site request forgery attacks -->
+        <div> <!-- Container div for username field -->
+          <label for="username" class="block text-sm font-medium text-gray-700 mb-2">Username</label> <!-- Label for username input, block display, small text, medium weight, gray color, bottom margin -->
+          <input  <!-- Username input field starts -->
+            id="username"  <!-- Unique ID for the input field -->
+            name="username"  <!-- Name attribute for form submission -->
+            type="text"  <!-- Input type set to text -->
+            required  <!-- Makes this field mandatory for form submission -->
+            class="w-full px-4 py-3 border border-gray-300 rounded focus:outline-none focus:border-blue-500 transition duration-200"  <!-- Full width, padding, border, rounded corners, focus styles, and transition effects -->
+            placeholder="Choose a username"> <!-- Placeholder text shown when input is empty -->
+        </div> <!-- Ends username field container -->
 
-{% block content %}
-<div class="form-style">
-  <div class="min-h-screen bg-gray-50 flex items-center justify-center p-8">
-    <div class="max-w-md w-full relative z-10">
-      <div class="bg-white border border-gray-200 rounded-lg p-8 shadow-sm">
-      <div class="text-center mb-8">
-        <h2 class="text-2xl font-semibold text-gray-900 mb-2">Join Us</h2>
-        <p class="text-gray-500">Create your Chelsea Football Shop account</p>
-      </div>
+        <div> <!-- Container div for password field -->
+          <label for="password1" class="block text-sm font-medium text-gray-700 mb-2">Password</label> <!-- Label for password input, block display, small text, medium weight, gray color, bottom margin -->
+          <input  <!-- Password input field starts -->
+            id="password1"  <!-- Unique ID for the password input field -->
+            name="password1"  <!-- Name attribute for form submission -->
+            type="password"  <!-- Input type set to password (hides input characters) -->
+            required  <!-- Makes this field mandatory for form submission -->
+            class="w-full px-4 py-3 border border-gray-300 rounded focus:outline-none focus:border-blue-500 transition duration-200"  <!-- Full width, padding, border, rounded corners, focus styles, and transition effects -->
+            placeholder="Create a password"> <!-- Placeholder text shown when input is empty -->
+        </div> <!-- Ends password field container -->
 
-      <div id="register-error" class="mb-6 hidden">
-        <div class="px-4 py-3 rounded text-sm border bg-red-50 border-red-200 text-red-700" id="register-error-msg"></div>
-      </div>
-      <div id="register-success" class="mb-6 hidden">
-        <div class="px-4 py-3 rounded text-sm border bg-blue-50 border-blue-200 text-blue-700" id="register-success-msg"></div>
-      </div>
+        <div> <!-- Container div for password confirmation field -->
+          <label for="password2" class="block text-sm font-medium text-gray-700 mb-2">Confirm Password</label> <!-- Label for password confirmation input, block display, small text, medium weight, gray color, bottom margin -->
+          <input  <!-- Password confirmation input field starts -->
+            id="password2"  <!-- Unique ID for the password confirmation input field -->
+            name="password2"  <!-- Name attribute for form submission -->
+            type="password"  <!-- Input type set to password (hides input characters) -->
+            required  <!-- Makes this field mandatory for form submission -->
+            class="w-full px-4 py-3 border border-gray-300 rounded focus:outline-none focus:border-blue-500 transition duration-200"  <!-- Full width, padding, border, rounded corners, focus styles, and transition effects -->
+            placeholder="Confirm your password"> <!-- Placeholder text shown when input is empty -->
+        </div> <!-- Ends password confirmation field container -->
 
-      <form id="register-form" class="space-y-5">
-        {% csrf_token %}
-        <div>
-          <label for="username" class="block text-sm font-medium text-gray-700 mb-2">Username</label>
-          <input 
-            id="username" 
-            name="username" 
-            type="text" 
-            required 
-            class="w-full px-4 py-3 border border-gray-300 rounded focus:outline-none focus:border-blue-500 transition duration-200" 
-            placeholder="Choose a username">
-        </div>
+        <button  <!-- Submit button starts -->
+          type="submit"  <!-- Button type set to submit to trigger form submission -->
+          class="w-full bg-blue-600 text-white font-medium py-3 px-4 rounded hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition duration-200"> <!-- Full width, blue background, white text, medium weight, padding, rounded corners, hover and focus styles, transition effects -->
+          Create Account <!-- Button text label -->
+        </button> <!-- Ends submit button -->
+      </form> <!-- Ends registration form -->
 
-        <div>
-          <label for="password1" class="block text-sm font-medium text-gray-700 mb-2">Password</label>
-          <input 
-            id="password1" 
-            name="password1" 
-            type="password" 
-            required 
-            class="w-full px-4 py-3 border border-gray-300 rounded focus:outline-none focus:border-blue-500 transition duration-200" 
-            placeholder="Create a password">
-        </div>
+      <div class="mt-6 text-center"> <!-- Container div with top margin and centered text -->
+        <p class="text-gray-500 text-sm"> <!-- Paragraph with gray color and small text size -->
+          Already have an account?  <!-- Text asking if user has an account -->
+          <a href="{% url 'main:login' %}" class="text-blue-600 hover:text-blue-700 font-medium"> <!-- Link to login page with blue color, hover effect, and medium font weight -->
+            Sign In <!-- Link text -->
+          </a> <!-- Ends login link -->
+        </p> <!-- Ends paragraph -->
+      </div> <!-- Ends container div -->
+      </div> <!-- Ends white card container -->
+    </div> <!-- Ends width-constrained container -->
+  </div> <!-- Ends full-height centered container -->
+</div> <!-- Ends form-style container -->
+<script> <!-- Starts JavaScript code block -->
+document.getElementById('register-form').addEventListener('submit', async function (e) { // Adds submit event listener to registration form, using async function for asynchronous operations
+  e.preventDefault(); // Prevents default form submission behavior to handle it with JavaScript
 
-        <div>
-          <label for="password2" class="block text-sm font-medium text-gray-700 mb-2">Confirm Password</label>
-          <input 
-            id="password2" 
-            name="password2" 
-            type="password" 
-            required 
-            class="w-full px-4 py-3 border border-gray-300 rounded focus:outline-none focus:border-blue-500 transition duration-200" 
-            placeholder="Confirm your password">
-        </div>
+  const formData = new FormData(this); // Creates FormData object from the form to send form data
+  try { // Starts try block for error handling
+    const res = await fetch("{% url 'main:register_user_ajax' %}", { // Makes asynchronous POST request to registration AJAX endpoint
+      method: "POST", // Sets HTTP method to POST
+      body: formData, // Sends form data as request body
+      credentials: "same-origin", // Includes cookies for same-origin requests
+    }); // Ends fetch configuration object
+    const data = await res.json(); // Parses JSON response from server
 
-        <button 
-          type="submit" 
-          class="w-full bg-blue-600 text-white font-medium py-3 px-4 rounded hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition duration-200">
-          Create Account
-        </button>
-      </form>
+    if (data.ok) { // Checks if registration was successful
+      // optional inline success box <!-- Comment explaining optional success box display -->
+      document.getElementById("register-error").classList.add("hidden"); // Hides error message container by adding hidden class
+      document.getElementById("register-success").classList.remove("hidden"); // Shows success message container by removing hidden class
+      document.getElementById("register-success-msg").textContent = "Account created! Redirecting to sign in..."; // Sets success message text content
 
-      <div class="mt-6 text-center">
-        <p class="text-gray-500 text-sm">
-          Already have an account? 
-          <a href="{% url 'main:login' %}" class="text-blue-600 hover:text-blue-700 font-medium">
-            Sign In
-          </a>
-        </p>
-      </div>
-      </div>
-    </div>
-  </div>
-</div>
-<script>
-document.getElementById('register-form').addEventListener('submit', async function (e) {
-  e.preventDefault();
+      // toast on THIS page, then go to login <!-- Comment explaining toast notification and redirect -->
+      showToast("Registration successful", "You can now sign in.", "success", 1500); // Displays success toast notification with message and duration
+      setTimeout(() => { // Sets timeout to delay redirect
+        window.location.href = "{% url 'main:login' %}"; // Redirects browser to login page
+      }, 1200); // Timeout duration in milliseconds
+    } else { // Handles registration failure case
+      document.getElementById("register-success").classList.add("hidden"); // Hides success message container by adding hidden class
+      document.getElementById("register-error").classList.remove("hidden"); // Shows error message container by removing hidden class
+      document.getElementById("register-error-msg").textContent = Object.values(data.errors).flat().join(" "); // Displays error messages by flattening error object and joining with spaces
+      showToast("Registration failed", "Please fix the highlighted errors.", "error"); // Displays error toast notification with error message
+    } // Ends else block
+  } catch (err) { // Catches any errors that occur during the try block
+    console.error(err); // Logs error to browser console for debugging
+    showToast("Error", "Something went wrong. Please try again.", "error"); // Displays error toast notification for unexpected errors
+  } // Ends catch block
+}); // Ends event listener function
+</script> <!-- Ends JavaScript code block -->
 
-  const formData = new FormData(this);
-  try {
-    const res = await fetch("{% url 'main:register_user_ajax' %}", {
-      method: "POST",
-      body: formData,
-      credentials: "same-origin",
-    });
-    const data = await res.json();
-
-    if (data.ok) {
-      // optional inline success box
-      document.getElementById("register-error").classList.add("hidden");
-      document.getElementById("register-success").classList.remove("hidden");
-      document.getElementById("register-success-msg").textContent = "Account created! Redirecting to sign in...";
-
-      // toast on THIS page, then go to login
-      showToast("Registration successful", "You can now sign in.", "success", 1500);
-      setTimeout(() => {
-        window.location.href = "{% url 'main:login' %}";
-      }, 1200);
-    } else {
-      document.getElementById("register-success").classList.add("hidden");
-      document.getElementById("register-error").classList.remove("hidden");
-      document.getElementById("register-error-msg").textContent = Object.values(data.errors).flat().join(" ");
-      showToast("Registration failed", "Please fix the highlighted errors.", "error");
-    }
-  } catch (err) {
-    console.error(err);
-    showToast("Error", "Something went wrong. Please try again.", "error");
-  }
-});
-</script>
-
-{% endblock content %}
+{% endblock content %} <!-- Ends the content block -->

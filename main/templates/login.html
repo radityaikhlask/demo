@@ -1,137 +1,91 @@
-{% extends 'base.html' %}
+{% extends 'base.html' %} <!-- Extends the base template to inherit common layout and structure -->
 
-{% block meta %}
-<title>Login - Chelsea Football Shop</title>
-{% endblock meta %}
+{% block meta %} <!-- Starts the meta block for page metadata -->
+<title>Login - Chelsea Football Shop</title> <!-- Sets the page title shown in browser tab -->
+{% endblock meta %} <!-- Ends the meta block -->
 
-{% block content %}
-<div class="bg-gray-50 w-full min-h-screen flex items-center justify-center p-8">
-  <div class="max-w-md w-full">
-    <div class="bg-white rounded-lg border border-gray-200 p-6 sm:p-8 form-style">
-      <div class="text-center mb-8">
-        <h1 class="text-2xl font-bold text-gray-900 mb-2">Sign In</h1>
-        <p class="text-gray-600">Welcome back to Chelsea Football Shop</p>
-      </div>
+{% block content %} <!-- Starts the content block for main page content -->
+<div class="bg-gray-50 w-full min-h-screen flex items-center justify-center p-8"> <!-- Full-width container with gray background, minimum full screen height, centered content with flexbox, padding -->
+  <div class="max-w-md w-full"> <!-- Container with max width constraint, full width up to max -->
+    <div class="bg-white rounded-lg border border-gray-200 p-6 sm:p-8 form-style"> <!-- White card container with rounded corners, border, padding (responsive), form styling class -->
+      <div class="text-center mb-8"> <!-- Centered text container with bottom margin -->
+        <h1 class="text-2xl font-bold text-gray-900 mb-2">Sign In</h1> <!-- Main heading with extra large text, bold weight, dark gray color, bottom margin -->
+        <p class="text-gray-600">Welcome back to Chelsea Football Shop</p> <!-- Subtitle text in gray color -->
+      </div> <!-- Ends centered text container -->
 
-      <div id="login-error" class="mb-6 hidden">
-        <div class="px-4 py-3 rounded-md text-sm border bg-red-50 border-red-200 text-red-700" id="login-error-msg"></div>
-      </div>
+      <div id="login-error" class="mb-6 hidden"> <!-- Error message container, hidden by default, with bottom margin -->
+        <div class="px-4 py-3 rounded-md text-sm border bg-red-50 border-red-200 text-red-700" id="login-error-msg"></div> <!-- Error message div with red styling, padding, rounded corners, small text, border, and red text -->
+      </div> <!-- Ends error message container -->
 
-      <form id="login-form" class="space-y-6">
-        {% csrf_token %}
-        <div>
-          <label for="username" class="block text-sm font-medium text-gray-700 mb-2">Username</label>
-          <input 
-            id="username" 
-            name="username" 
-            type="text" 
-            required 
-            class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:border-blue-500 transition-colors" 
-            placeholder="Enter your username">
-        </div>
+      <form id="login-form" class="space-y-6"> <!-- Login form with ID for JavaScript targeting and vertical spacing between children -->
+        {% csrf_token %} <!-- Django CSRF token for security against cross-site request forgery attacks -->
+        <div> <!-- Container div for username field -->
+          <label for="username" class="block text-sm font-medium text-gray-700 mb-2">Username</label> <!-- Label for username input, block display, small text, medium weight, gray color, bottom margin -->
+          <input  <!-- Username input field starts -->
+            id="username"  <!-- Unique ID for the input field -->
+            name="username"  <!-- Name attribute for form submission -->
+            type="text"  <!-- Input type set to text -->
+            required  <!-- Makes this field mandatory for form submission -->
+            class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:border-blue-500 transition-colors"  <!-- Full width, padding, border, rounded corners, focus styles, color transition effects -->
+            placeholder="Enter your username"> <!-- Placeholder text shown when input is empty -->
+        </div> <!-- Ends username field container -->
 
-        <div>
-          <label for="password" class="block text-sm font-medium text-gray-700 mb-2">Password</label>
-          <input 
-            id="password" 
-            name="password" 
-            type="password" 
-            required 
-            class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:border-blue-500 transition-colors" 
-            placeholder="Enter your password">
-        </div>
+        <div> <!-- Container div for password field -->
+          <label for="password" class="block text-sm font-medium text-gray-700 mb-2">Password</label> <!-- Label for password input, block display, small text, medium weight, gray color, bottom margin -->
+          <input  <!-- Password input field starts -->
+            id="password"  <!-- Unique ID for the password input field -->
+            name="password"  <!-- Name attribute for form submission -->
+            type="password"  <!-- Input type set to password (hides input characters) -->
+            required  <!-- Makes this field mandatory for form submission -->
+            class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:border-blue-500 transition-colors"  <!-- Full width, padding, border, rounded corners, focus styles, color transition effects -->
+            placeholder="Enter your password"> <!-- Placeholder text shown when input is empty -->
+        </div> <!-- Ends password field container -->
 
-        <button 
-          type="submit" 
-          class="w-full bg-blue-600 text-white font-medium py-3 px-4 rounded-md hover:bg-blue-700 transition-colors">
-          Sign In
-        </button>
-      </form>
+        <button  <!-- Submit button starts -->
+          type="submit"  <!-- Button type set to submit to trigger form submission -->
+          class="w-full bg-blue-600 text-white font-medium py-3 px-4 rounded-md hover:bg-blue-700 transition-colors"> <!-- Full width, blue background, white text, medium weight, padding, rounded corners, hover effect, color transition -->
+          Sign In <!-- Button text label -->
+        </button> <!-- Ends submit button -->
+      </form> <!-- Ends login form -->
 
-      <div class="mt-6 text-center">
-        <p class="text-gray-600">
-          Don't have an account? 
-          <a href="{% url 'main:register' %}" class="text-blue-600 hover:text-blue-700 font-medium">Sign up</a>
-        </p>
-      </div>
-    </div>
-  </div>
-</div>
+      <div class="mt-6 text-center"> <!-- Container div with top margin and centered text -->
+        <p class="text-gray-600"> <!-- Paragraph with gray color -->
+          Don't have an account?  <!-- Text asking if user has an account -->
+          <a href="{% url 'main:register' %}" class="text-blue-600 hover:text-blue-700 font-medium">Sign up</a> <!-- Link to register page with blue color, hover effect, and medium font weight -->
+        </p> <!-- Ends paragraph -->
+      </div> <!-- Ends container div -->
+    </div> <!-- Ends white card container -->
+  </div> <!-- Ends max-width container -->
+</div> <!-- Ends full-width container -->
 
-<script>
-document.getElementById('login-form').addEventListener('submit', function(e) {
-    e.preventDefault();
-    
-    const formData = new FormData(this);
-    fetch("{% url 'main:login_user_ajax' %}", {
-        method: "POST",
-        body: formData,
-        credentials: 'same-origin'
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (data.ok) {
-            // Show success toast
-            showToast('Successfully logged in!', 'success');
-            // Redirect to main page after a short delay
-            setTimeout(() => {
-                window.location.href = "{% url 'main:show_main' %}";
-            }, 1000);
-        } else {
-            // Show error message
-            const errorDiv = document.getElementById('login-error');
-            const errorMsg = document.getElementById('login-error-msg');
-            errorDiv.classList.remove('hidden');
-            errorMsg.textContent = Object.values(data.errors).flat().join(' ');
-            showToast('Login failed. Please check your credentials.', 'error');
-        }
-    })
-    .catch(error => {
-        console.error('Error:', error);
-        showToast('An error occurred. Please try again.', 'error');
-    });
-});
-</script>
+<script> <!-- Starts JavaScript code block -->
+document.getElementById('login-form').addEventListener('submit', async function (e) { // Adds submit event listener to login form, using async function for asynchronous operations
+  e.preventDefault(); // Prevents default form submission behavior to handle it with JavaScript
 
-      <div class="mt-6 text-center pt-6 border-t border-gray-200">
-        <p class="text-gray-500 text-sm">
-          Don't have an account? 
-          <a href="{% url 'main:register' %}" class="text-blue-600 hover:text-blue-700 font-medium">
-            Register Now
-          </a>
-        </p>
-      </div>
-    </div>
-  </div>
-</div>
-<script>
-document.getElementById('login-form').addEventListener('submit', async function (e) {
-  e.preventDefault();
+  const formData = new FormData(this); // Creates FormData object from the form to send form data
+  try { // Starts try block for error handling
+    const res = await fetch("{% url 'main:login_user_ajax' %}", { // Makes asynchronous POST request to login AJAX endpoint
+      method: "POST", // Sets HTTP method to POST
+      body: formData, // Sends form data as request body
+      credentials: "same-origin", // Includes cookies for same-origin requests
+    }); // Ends fetch configuration object
+    const data = await res.json(); // Parses JSON response from server
 
-  const formData = new FormData(this);
-  try {
-    const res = await fetch("{% url 'main:login_user_ajax' %}", {
-      method: "POST",
-      body: formData,
-      credentials: "same-origin",
-    });
-    const data = await res.json();
-
-    if (data.ok) {
-      // toast on THIS page, then redirect shortly after
-      showToast("Logged in", "Welcome back!", "success", 1200);
-      setTimeout(() => {
-        window.location.href = "{% url 'main:show_main' %}";
-      }, 1000);
-    } else {
-      document.getElementById("login-error").classList.remove("hidden");
-      document.getElementById("login-error-msg").textContent = Object.values(data.errors).flat().join(" ");
-      showToast("Login failed", "Please check your username/password.", "error");
-    }
-  } catch (err) {
-    console.error(err);
-    showToast("Error", "Something went wrong. Please try again.", "error");
-  }
-});
-</script>
-{% endblock content %}
+    if (data.ok) { // Checks if login was successful
+      // toast on THIS page, then redirect shortly after <!-- Comment explaining toast notification and redirect -->
+      showToast("Logged in", "Welcome back!", "success", 1200); // Displays success toast notification with message and duration
+      setTimeout(() => { // Sets timeout to delay redirect
+        window.location.href = "{% url 'main:show_main' %}"; // Redirects browser to main page
+      }, 1000); // Timeout duration in milliseconds
+    } else { // Handles login failure case
+      document.getElementById("login-error").classList.remove("hidden"); // Shows error message container by removing hidden class
+      document.getElementById("login-error-msg").textContent = Object.values(data.errors).flat().join(" "); // Displays error messages by flattening error object and joining with spaces
+      showToast("Login failed", "Please check your username/password.", "error"); // Displays error toast notification with error message
+    } // Ends else block
+  } catch (err) { // Catches any errors that occur during the try block
+    console.error(err); // Logs error to browser console for debugging
+    showToast("Error", "Something went wrong. Please try again.", "error"); // Displays error toast notification for unexpected errors
+  } // Ends catch block
+}); // Ends event listener function
+</script> <!-- Ends JavaScript code block -->
+{% endblock content %} <!-- Ends the content block -->
